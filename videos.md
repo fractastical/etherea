@@ -27,3 +27,7 @@ http://www.youtube.com/watch?v=BSEJEanSvUU
 Explanation: https://www.youtube.com/watch?v=L3Ry7DUSJQc
 
 Demo: https://www.youtube.com/watch?v=-uImE_pJbBs
+
+**Sleth** (Ethereum slot machine):
+
+http://www.youtube.com/watch?v=2ORk_lGwaSE
