@@ -30,7 +30,9 @@ Infinite Game of Life (http://infinitegameof.life/)
 
 Return of the Golem (alchemy themed board game) 
 
-[Fake Scrabble](fake_scrabble.md) 
+[Fake Scrabble](fake_scrabble.md)
+
+Games by the rest of the early Ethereum circle, the repos, and what those rules have in common: [early_ethereum_people_games.md](early_ethereum_people_games.md)
 
 
 # Whitepapers  
