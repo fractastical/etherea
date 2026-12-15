@@ -34,6 +34,10 @@ Vitalik Buterin, 2011. Rebellion, the approach to Moblia, opened from [vbuterin/
 
 ![Slasha, Rebellion, paused at deployment: zombies along the left edge, the player's line inside a walled green field](snapshots/slasha-rebellion.jpg)
 
+The same level, running. Space was pressed and the zombies walk in on their own. About three and a half seconds, looped.
+
+![Slasha, Rebellion, playing: the zombie line walks in toward the walled formation](snapshots/slasha-rebellion.gif)
+
 ## Milton Keynes
 
 Gavin Wood, 2011. The board in play, from Richard van Vugt's [Gamepack review](https://www.gamepack.nl/gamepack/rev-keynes-E.html). Deeds, walls, and the income track.
