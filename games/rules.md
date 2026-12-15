@@ -223,11 +223,15 @@ The loop stops when each player has asked ten questions and answered ten. A winn
 
 ## Zeus Conquers the Universe
 
-Source: the [README](../README.md), which calls it a nomic card game used in the early Ethereum community, and Joel Dietz's project page, which calls it a party battle in which two people describe why their combination of heroes and weapons will win. The deck and the amendment procedure are not in this repo.
+Source: Joel Dietz, the rules of play. A nomic card game used in the early Ethereum community. The cards are blank index cards. The players write them.
 
-Two players. A play is a combination of hero cards and weapon cards. The player says why that combination wins.
-
-Nomic is the form of the game. A legal move can change the rules, and the changed rules are what the next move is played under. The Philosopher's Game paper says Dietz made several nomic games. This is one of them. How a change is proposed, how it passes, and what the cards say are not written down here.
+0. Each player gets a voting token.
+1. The players fill two stacks. One stack is heroes. One stack is weapons.
+2. Both decks are shuffled.
+3. Each player takes a hero and two weapons from the top and keeps them face down.
+4. Players challenge each other round-robin. A challenge starts with the hero face up. Weapons are revealed when that player wants them revealed. They have 90 seconds to say why their combination beats the other.
+5. When the 90 seconds end, each player who is not in that challenge may cast their voting token for who won.
+6. A cycle ends when there is one clear winner and one winning combination. Those cards go onto the winner's wall. The players may then write new cards for the next round.
 
 ## Read, and not a closed rule set
 

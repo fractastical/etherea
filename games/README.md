@@ -4,7 +4,7 @@ Frames from the games in the [catalog](../early_ethereum_people_games.md), and f
 
 ## In this repository
 
-Joel Dietz. Four of these have a procedure in a file here. *Zeus Conquers the Universe* is a nomic card game used in the early Ethereum community. The deck and the amendment rules are not in the repo. *Game of MetaLife*, *Infinite Asteroids*, and *Return of the Golem* are names in the [README](../README.md) and have no rules file here.
+Joel Dietz. Four of these have a procedure in a file here. *Zeus Conquers the Universe* is a nomic card game used in the early Ethereum community. The procedure is in [rules.md](rules.md). *Game of MetaLife*, *Infinite Asteroids*, and *Return of the Golem* are names in the [README](../README.md) and have no rules file here.
 
 ### Philosopher's Game
 
@@ -22,7 +22,7 @@ The twelve rules in [game_of_life.md](../game_of_life.md). You start with no mem
 
 ### Zeus Conquers the Universe
 
-A nomic card game. Two players. Each plays a combination of heroes and weapons and says why that combination wins. The cards and the rule for changing the rules are not written down in this repo. The one-line play is the description on his project page.
+A nomic card game. Blank index cards, one deck of heroes and one of weapons. Each player draws a hero and two weapons, face down. In a challenge they have 90 seconds to say why that combination wins. Everyone not in the challenge votes. The winning cards go on the winner's wall, and the players may write new cards for the next round. The procedure is in [rules.md](rules.md).
 
 ### Questions
 
