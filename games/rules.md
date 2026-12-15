@@ -1,6 +1,6 @@
 # Rule sets
 
-The procedures, taken from the game's own contract, source, or the page that states the rules. Each section names that source. A review or a guide is named as such. Games whose procedure was not read are listed at the end and left blank.
+The procedures, taken from the game's own contract, source, or page that states the rules. Each section names that source. A review or a guide is named as such. Games whose procedure was not read are listed at the end and left blank. The same procedures, tagged with the mechanic names from the Grammar of Simulation, are in [grammar.md](grammar.md).
 
 ## Sleth
 

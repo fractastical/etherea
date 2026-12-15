@@ -1,6 +1,6 @@
 # The games
 
-Frames from the games in the [catalog](../early_ethereum_people_games.md), and from the games Joel Dietz wrote into this repository. Each caption says whether the picture is the game running, a picture the game already published, or a score sheet printed in the repo. The procedures are in [rules.md](rules.md).
+Frames from the games in the [catalog](../early_ethereum_people_games.md), and from the games Joel Dietz wrote into this repository. Each caption says whether the picture is the game running, a picture the game already published, or a score sheet printed in the repo. The procedures are in [rules.md](rules.md). The same procedures, tagged with the Grammar of Simulation's mechanic names, are in [grammar.md](grammar.md).
 
 ## In this repository
 
