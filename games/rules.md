@@ -1,0 +1,178 @@
+# Rule sets
+
+The procedures, taken from the game's own contract, source, or the page that states the rules. Each section names that source. A review or a guide is named as such. Games whose procedure was not read are listed at the end and left blank.
+
+## Sleth
+
+Source: `contracts/sleth.se` on `master` of [jorisbontje/sleth](https://github.com/jorisbontje/sleth). The paytable page in the frontend draws the same numbers.
+
+A spin is two calls. `spin(bet)` only accepts a bet of 1, 3, or 5, and `msg.value` must be that many ether. The contract records the player, the current block, and the bet, and marks the round spinning. Nothing about the reels is known yet.
+
+`claim(round)` may be sent only by that same player, only while the round is spinning, only after that block, and only within 255 blocks of it. The entropy is `sha3(blockhash(target block), round, 0x736c657468)`. The word in the hash is `sleth`. The stop index is that entropy modulo 32³. Three reels, 32 stops each, are byte strings in the contract. The window shows three rows. The payout is an integer count of ether, sent to the player.
+
+Lines, in order. A bet of 1 scores the first. A bet of 3 scores the first three. A bet of 5 scores all five.
+
+| Lines | Rows, left to right |
+|---|---|
+| 1 | middle, middle, middle |
+| 3 | the three horizontal rows |
+| 5 | those, plus the two diagonals |
+
+A line of three identical symbols pays:
+
+| Symbol | Pay |
+|---|---|
+| Alien head | 50 |
+| 1 up | 10 |
+| 2 up | 15 |
+| 3 up | 20 |
+| Orange red | 25 |
+| 1 down | 8 |
+| 2 down | 6 |
+| 3 down | 4 |
+| Cakeday | 250 |
+| Bacon | 75 |
+| Narwhal | 100 |
+
+Three ups that are not the same symbol pay 6. Three downs that are not the same symbol pay 2. One bacon completes a match when the other two symbols are the same, or when both are ups, or when both are downs. Two bacons pay the remaining symbol's own payout. Anything else pays 0.
+
+The owner can call `suicide()` and take the contract's balance. That call is in the same contract as the paytable.
+
+## Commit-reveal entropy
+
+Source: `contracts/commit_reveal_entropy.se` in the same repo. It is the randomness other games were meant to buy.
+
+A game requests one number by paying 0.001 ether. The ticket is aimed at the next block. A provider locks 1 ether on a hash of a value, for a future block, once per address per block. The reveal opens one block after the target and stays open for two blocks. The hash must match. The deposit comes back only on a successful reveal. When every commit for that block has been revealed, the seed is the hash of the committed hashes and the revealed values, in order, and each ticket receives the next hash in a chain from that seed. The providers split the fees the games paid for that block.
+
+## Slasha
+
+Source: `javascript/main.js` and the tutorial text in `levels/tutorial/0.html` of [vbuterin/slasha](https://github.com/vbuterin/slasha).
+
+You do not order attacks. You order destinations. Shift or a right-click selects a unit. A left-click or Enter sends it. F sends the selected units in formation. Space or P pauses. A level opens paused, on its story card, and the board underneath is the deployment. Side 1 is yours. A unit takes a move order only if its `aitype` is above 0. Units with `aitype` 0 still fight. They do not take your destination.
+
+While the game is running, a side with no units left has lost, unless a level event has already forced the other result. No enemies left, or a `win` event, wins. A `lose` event loses. The score screen records friendly losses, enemy losses, their ratio, game time, and real time.
+
+A unit fires at an enemy whose line-of-sight distance is inside its range. Damage is the unit's damage stat, times a slope factor, times a facing factor, times an inaccuracy spread. Higher ground raises the slope factor. The facing factor grows when the shot comes in away from the target's front, and shrinks with distance. An inaccurate unit spreads that damage in a pyramid around the aim point. Choosing a target prefers the shot that removes the most health, prefers a unit already marked, and treats friendly fire as a large negative.
+
+## Milton Keynes
+
+Source: Richard van Vugt's review in Gamepack, 2012, which reports the rules. The rulebook itself was not in hand. [The review](https://www.gamepack.nl/gamepack/rev-keynes-E.html).
+
+The box he saw says two to four players. The designer told him a later edition should start at three, because two players run out of income blocks. About 90 to 120 minutes.
+
+The board is a grid, A1 to J9, with an income track. Everyone starts at 10 on that track, plus a bonus of 20, so 30 money. Rivers and two swamps are placed on fixed squares. Each player picks a character, which exists only to deal a different opening hand of permits, and starts with three deeds.
+
+A round:
+
+1. Income is paid from the track.
+2. As many deeds as there are players are turned up. Players bid blind. The bids are paid to the bank. The highest bidder buys one deed for 5. The others buy in bid order. This auction happens twice in the round.
+3. Trade. Deeds may be sold or swapped. Between each pair of players a permit is dealt from a blind stack. Each player bids twice, one bid in each hand, held over the permit to the left and the permit to the right. The higher bid takes the permit and pays that sum to the player who bid and lost. The loser takes their own bid back.
+4. Build. Up to two buildings, each of which may cover several deeds. A deed or a chain of deeds needs a permit.
+
+Income blocks, placed when you build:
+
+- An internal wall, two tiles of your own building touching, takes one block lying down.
+- A side touching someone else's building takes one block standing up.
+- If your building is at least two tiles larger than that neighbor, you place two blocks: one on your tile and one on theirs.
+- A side on a river takes an extra block. A side on a swamp takes none. Swamp frontage earns only from internal walls and from other buildings.
+
+Each income block raises income. Ten is added, and that sum is written on the income track, to be paid at the start of the next round. Passing a roundabout on the track pays 5 immediately. If another player's permit strips blocks off your buildings, your income does not fall back through a roundabout you have passed.
+
+Permits he names: extension, which allows growing a building that already exists; sewage, which allows building across a river and joining two of your buildings; a trailer-park permit, which places two blocks into almost every adjacent building; a garbage-dump permit, which pays the builder when their building is larger and does not pay the neighbor; demolish, which removes one whole building tile.
+
+The game ends when the deed stack is empty. The winner is the player with the most income blocks on the board.
+
+## Laser Chess
+
+Source: Alex Van de Sande's own answer to "Were there any game rules?" on [the portfolio page](https://blog.vandesande.design/laser-chess). He says the rules they used were plain, and that someone else should feel free to write better ones.
+
+Two players. Four pawns each. Each pawn is a half-sphere with a mirror face. A laser sits at the center. The goal is the other player's acrylic tube, which lights when the beam reaches it.
+
+On your turn you move one pawn and rotate it, to bounce the beam into the other goal. Moving onto a square that holds an opponent's pawn captures it. The two pieces become one larger piece that does not reflect. You control it, and you use it to block the beam.
+
+## The Wall Maze
+
+Source: [his portfolio page](https://blog.vandesande.design/the-wall-maze). He states how the maze is generated, and how you move. He does not state a score.
+
+A true maze, as he defines it, reaches every point by exactly one path. The generator starts from an open circle and draws lines that begin on an existing line and end anywhere, so long as a line never crosses or touches another. In a maze drawn that way the walls are a second maze. Stairs and bridges are the rule that joins them: you can walk the ground, or walk the walls.
+
+## Stratagems
+
+Source: the getting-started guide at [stratagems.world](https://stratagems.world/guide/getting-started/). The contracts were not read line by line. The guide is dated as current for the 2022–present version and is released under GPL 3.0.
+
+A turn is an epoch of 24 hours. Twenty-three hours are the commit. One hour is the reveal. During the commit you may change the move. One transaction carries the move and the deposit. After the commit closes, the move must be revealed in that hour or the deposit is lost. Reveals resolve together. The order the reveal transactions land does not change the outcome. A default service will reveal for you if you have left ether for the fee. The guide says that service can fail, and a failed reveal still loses the deposit.
+
+You place a land by depositing ether, or a test token, and naming a faction. There are five player factions and one black faction. You are not bound to one faction. Two of your own lands of different colors will fight each other.
+
+A new land starts with 2 life. Neighbors are orthogonal. Diagonals do not count.
+
+- No enemy neighbor: life grows by 1.
+- Only enemy neighbors: life falls by 1.
+- Both: life grows by 1 only if friendly neighbors outnumber enemy neighbors. Otherwise it falls by 1.
+- A lone land, sea on every side, therefore grows.
+
+At 0 life the deposit is paid to the neighboring lands of a different faction, split across them. The land and its color stay on the grid and keep affecting neighbors, and life can no longer grow. Anyone may place a new color on top of it. At 7 life the owner may withdraw the land and take the deposit back.
+
+Black is nobody's faction. It appears when two or more players deposit on the same square in the same epoch, including two players who thought they were playing the same color. The deposits sit there until someone takes the land by the neighbor rules.
+
+## Tug of War
+
+Source: the Etherplay post of 28 September 2017, [republished on etherplay.io](https://etherplay.io/blog/our-first-unstoppable-game-tug-of-war/). The post says it is outdated, and that the game is no longer active. The contract was not re-read. The starting number of units is not in the post.
+
+Two players stake an agreed amount of ether. They begin with the same number of units. A turn can last a day or longer. Each round, each player chooses how many units to send. The larger number wins the round. The first player to lead by three rounds wins the stake. If both run out of units before that lead exists, the player with more rounds won wins.
+
+## ASTRA
+
+Source: the README on `master` of [obscuren/astra](https://github.com/obscuren/astra), read 15 December 2026. The README points at `docs/design/mechanics.md` for regeneration, action costs, and the rest of the numbers. That file was not read. Races and classes are marked work in progress in the README, so they are not copied here.
+
+The world waits. Nothing moves until you do. Death is permanent. The journey ends by reaching Sagittarius A* and falling in. That starts another galaxy, with the ship intact, carrying what you learned. Systems are reached by hyperspace jumps through black holes. How far a jump can go depends on the hyperspace engine and the navigation computer.
+
+Combat is two rolls. An attack hits if `1d20 + modifier + weapon skill` is at least the target's dodge value. A natural 20 hits. A natural 1 misses. The player's modifier is `(AGI − 10) / 2`. A non-player's modifier is `level / 2`. Training in the weapon's class adds 2.
+
+A hit then rolls penetration: `1d10 + (STR − 10) / 2` against the target's armor value plus a type affinity. A natural 10 penetrates. A natural 1 deals no damage. Every 4 points over the armor value rolls the weapon's damage dice another time. Shields soak before armor. The player's critical chance is `clamp((LUC − 8) × 2 + 3, 0, 30)` percent. A critical skips penetration and rolls the damage dice twice. Damage types are kinetic, plasma, electrical, cryo, and acid. A resistance is a percentage taken off after penetration.
+
+## Raindrop
+
+Source: the README of [kumavis/raindrop-game](https://github.com/kumavis/raindrop-game). The README says removing the issuance round makes every level unwinnable, and that a checked-in solution wins each level while the named bad strategies lose.
+
+Each plot holds a token balance. Trust is a row of weights you assign to other plots. A weight on yourself is forbidden. Once a round, `g = EigenTrust(T, b, α)`, new tokens are minted, and they fall in proportion to `g`. An empty trust row endorses the current balances. Weights are ratios. The row is normalized, so the raw numbers are not what the other players' strategies see. What you set this round pays out on later rounds. Delegations stay until you change them. The other plots act on the previous round's public state, so you move last.
+
+The six levels are six properties of that rule: trust redirects future issuance; rain pools at the end of a trust chain; endorsing another plot is not a transfer; the balance anchor makes a large balance sticky; splitting a balance conserves influence, and a ring of trust rebuilds the self-trust the rule forbids; the last level composes burn, flattery, and mirrors, and a one-round greedy choice does not solve it.
+
+## Etheria
+
+Source: the homepage at [etheria.world](https://www.etheria.world/). The contract's transfer and build calls were not read.
+
+The world is a set of unique hexagonal tiles, water and land. A tile can be owned, transferred, and built on with small cubes. Ownership and the build are stored on the chain. The published rule of authority is that the creator cannot alter a tile against its owner's will, and cannot destroy the world.
+
+## Strata Zero
+
+Source: the web manual at [stratazero.io/manual](https://stratazero.io/manual/) and the city section of [stratazero.io](https://stratazero.io/). The manual in the running game was not opened. The web manual is thirteen short sections. What follows is those sections, not a combat table.
+
+One city, grown from a seed, five strata: undercity, street, skyways, heights, and the Net over them. A building at street level is the same building at Heights. You are a runner with a flat and a rig. A new run is either a prepared runner or one you build.
+
+On foot the clock is real time. A minute of city time passes every three seconds. A day is a little over an hour of play. The first night starts at ten. Opening the deck, which holds the runner, the gear, and the jobs, stops the clock. Time runs on the map.
+
+When something sees you and means harm, the map switches to turns. The log says `ENGAGED`. A column lists everyone in the fight in the order they act.
+
+The Net is the systems behind locks, lifts, cameras, lamps, and screens. From inside it you can open doors, blind cameras, and kill street lights. Every terminal runs a command line called HELIX. The rig at home runs it too, and mail arrives there.
+
+Chrome is machinery installed in the body. It goes in and comes out only in a ripperdoc's chair. Money comes from jobs, and jobs come from fixers. Each runner is one run and one save. The game keeps that save current, and you can save when you like.
+
+## SharkTime
+
+Source: `screens/game.gd`, `scripts/anchor_scanner.gd`, `scripts/spawn_anchor.gd`, and `scripts/clear_anchor.gd` on `main` of [debris/sharktime](https://github.com/debris/sharktime). The debug build draws the same four instructions.
+
+A left click places a ball at the cursor. A right click on a ball removes it. Each shark steers toward the closest ball currently inside its scan. If the scan is empty, it keeps the last target.
+
+A stage is a set of circles. The stage is complete when every circle contains at least one shark. Completing a stage adds 50 points times the number of circles. After the last stage, the game ends and shows the elapsed time.
+
+## Read, and not a closed rule set
+
+*Scinamic*, in [danfinlay/Scinamic](https://github.com/danfinlay/Scinamic), is a design note. The rule it is trying to become is that the technology tree is different every match, so a player who already knows the game still has to find the research paths. The note has not closed into a procedure that decides a winner.
+
+*Slime Mold Terrarium* has a battle-mechanic document that is a plan: fusion against a compatible strain, a barrier against an incompatible one, extinction when a side has no agents left, domination at 80 percent of the open cells. It describes changes that would be made to the simulation. It is not the rule the running terrarium was confirmed to enforce.
+
+## Not read
+
+*Gurk* and *Gurk III*. The writeup that describes the seed-stored maps blocked the fetch. *Project Autobattler* and *Squarable*. The itch pages would not serve. *CryptoKitties*, past the public statement that traits pass from two parents to a child and that breeding is a transaction. The breeding math in the contract was not read. *Thrillville*, *FIFA 05*, and the *Harry Potter* script runtime, which are credits on other people's games. *Quest for Liberty* and *Voyager*, which have an announcement and a studio credit and no published procedure.

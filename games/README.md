@@ -1,6 +1,6 @@
 # The games
 
-Frames from the games in the [catalog](../early_ethereum_people_games.md). Each caption says whether the picture is the game running, or a picture the game's own page already published.
+Frames from the games in the [catalog](../early_ethereum_people_games.md). Each caption says whether the picture is the game running, or a picture the game's own page already published. The procedures, taken from the contracts and the rule pages, are in [rules.md](rules.md).
 
 ## Slasha
 

@@ -2,7 +2,7 @@
 
 In October 2014, Gavin Wood named three directors responsible for delivering Ethereum's first software. All three made games. Two had already designed them before the whitepaper.
 
-This page follows that cut, from a brief dated 13 December 2026. A row is a public credit: design, programming, an engine line, or a company that backed a studio. Where a release or a personal credit is unconfirmed, the row says so. The games already listed in the [README](README.md) stay there. Frames of the ones that could be opened or that already publish a picture are in [games/](games/README.md).
+This page follows that cut, from a brief dated 13 December 2026. A row is a public credit: design, programming, an engine line, or a company that backed a studio. Where a release or a personal credit is unconfirmed, the row says so. The games already listed in the [README](README.md) stay there. Frames of the ones that could be opened or that already publish a picture are in [games/](games/README.md). The procedures extracted from the contracts and the rule pages are in [games/rules.md](games/rules.md).
 
 Sources for the links are the brief, the pages it points at, and the project files those pages name.
 
