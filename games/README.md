@@ -1,0 +1,55 @@
+# The games
+
+Frames from the games in the [catalog](../early_ethereum_people_games.md). Each caption says whether the picture is the game running, or a picture the game's own page already published.
+
+## Slasha
+
+Vitalik Buterin, 2011. Rebellion, the approach to Moblia, opened from [vbuterin/slasha](https://github.com/vbuterin/slasha) and paused on the deployment line. The level opens on a story card. This frame is the board under it. Zombies hold the left edge. The player's line is inside the walls. Press space and the units fight on their own.
+
+![Slasha, Rebellion, paused at deployment: zombies along the left edge, the player's line inside a walled green field](snapshots/slasha-rebellion.jpg)
+
+## Milton Keynes
+
+Gavin Wood, 2011. The board in play, from Richard van Vugt's [Gamepack review](https://www.gamepack.nl/gamepack/rev-keynes-E.html). Deeds, walls, and the income track.
+
+![Milton Keynes board in play, with wooden walls, colored cubes, and the income track along the bottom](snapshots/milton-keynes.jpg)
+
+## Laser Chess
+
+Alex Van de Sande, 2001. The table, from his [portfolio page](https://blog.vandesande.design/laser-chess). Mirror pieces on a lit grid. The beam is the move.
+
+![Laser Chess: a dark table, a yellow grid, mirror pieces, and a red beam crossing the board](snapshots/laser-chess.jpg)
+
+## The Wall Maze
+
+Alex Van de Sande, 2002. The maze, from his [portfolio page](https://blog.vandesande.design/the-wall-maze). The walls are a second path. Ladders move between the two.
+
+![The Wall Maze: a pale maze, a red figure, a blue sphere, and three orange ladders](snapshots/wall-maze.jpg)
+
+## Strata Zero
+
+Jeffrey Wilcke. A screen the game publishes at [stratazero.io](https://stratazero.io/screens/terminal.svg): the terminal at the Lotus Marquee on Kowloon Row. This is the game's own picture of play. The binary was not run for this frame.
+
+![Strata Zero terminal: a magenta window on a dark HUD, guest session at the Lotus Marquee, door release denied](snapshots/strata-zero-terminal.jpg)
+
+## Etheria
+
+Cyrus Adkisson, 2015. The [explore view](https://www.etheria.world/explore.html), four versions of the same hex world. Tile 24 of v1.0 is selected, a water tile. Map states were still loading when the frame was taken.
+
+![Etheria: four versions of a hex island map, labeled v0.9, v1.0, v1.1, and v1.2, on a black field](snapshots/etheria.jpg)
+
+## Sleth
+
+Joris Bontje, 2014–2015. The paytable, served from [jorisbontje/sleth](https://github.com/jorisbontje/sleth) `frontend/paytable.html`. One, three, or five lines, and the payouts that match the contract. The slot face itself waits on a contract address before the reels fill, so this frame is the rules of the machine.
+
+![Sleth paytable: one, three, and five paylines, and the payouts for downs, ups, bacon, aliens, cakedays, orangereds, and narwhals](snapshots/sleth-paytable.jpg)
+
+## SharkTime
+
+Marek Kotewicz. The debug build, the picture on the [itch.io page](https://debrismk.itch.io/sharktime). Sharks swim to the nearest ball. You place the balls.
+
+![SharkTime debug build: three blue sharks and beach balls on a pale blue field, score 150, time 2:43](snapshots/sharktime.jpg)
+
+## Still without a frame
+
+*ASTRA* rendered a black page. *Gurk III*'s writeup blocked the fetch. *Stratagems* stopped on the Etherplay splash. *Raindrop*, the slime mold, *Squarable*, and *Project Autobattler* need a local build or a store page that would not serve a picture. *Tug of War*, *CryptoKitties*, *Scinamic*, *Thrillville*, *Quest for Liberty*, and *Voyager* are in the catalog as credits and pages.
