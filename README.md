@@ -32,7 +32,7 @@ Return of the Golem (alchemy themed board game)
 
 [Fake Scrabble](fake_scrabble.md)
 
-The games of the early Ethereum circle, with snapshots: [games/](games/README.md)
+The games, the ones in this repo and the early Ethereum circle, with snapshots: [games/](games/README.md)
 
 The same list as a catalog, the repos, and what those rules have in common: [early_ethereum_people_games.md](early_ethereum_people_games.md)
 

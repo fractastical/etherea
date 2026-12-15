@@ -2,7 +2,7 @@
 
 In October 2014, Gavin Wood named three directors responsible for delivering Ethereum's first software. All three made games. Two had already designed them before the whitepaper.
 
-This page follows that cut, from a brief dated 13 December 2026. A row is a public credit: design, programming, an engine line, or a company that backed a studio. Where a release or a personal credit is unconfirmed, the row says so. The games already listed in the [README](README.md) stay there. Frames of the ones that could be opened or that already publish a picture are in [games/](games/README.md). The procedures extracted from the contracts and the rule pages are in [games/rules.md](games/rules.md).
+This page follows that cut, from a brief dated 13 December 2026. A row is a public credit: design, programming, an engine line, or a company that backed a studio. Where a release or a personal credit is unconfirmed, the row says so. Joel Dietz's own games that have a file here, Fake Scrabble, the Philosopher's Game, the life rules, and the questions game, are in [games/](games/README.md) with the frames and in [games/rules.md](games/rules.md) with the procedures. The README still names four more, MetaLife, Infinite Asteroids, Zeus Conquers the Universe, and Return of the Golem, that have no rules file here.
 
 Sources for the links are the brief, the pages it points at, and the project files those pages name.
 

@@ -1,6 +1,28 @@
 # The games
 
-Frames from the games in the [catalog](../early_ethereum_people_games.md). Each caption says whether the picture is the game running, or a picture the game's own page already published. The procedures, taken from the contracts and the rule pages, are in [rules.md](rules.md).
+Frames from the games in the [catalog](../early_ethereum_people_games.md), and from the games Joel Dietz wrote into this repository. Each caption says whether the picture is the game running, a picture the game already published, or a score sheet printed in the repo. The procedures are in [rules.md](rules.md).
+
+## In this repository
+
+Joel Dietz. These four have a procedure in the repo. *Game of MetaLife*, *Infinite Asteroids*, *Zeus Conquers the Universe*, and *Return of the Golem* are named in the [README](../README.md) and have no rules file here.
+
+### Philosopher's Game
+
+April 2023, with Peter Suber and Jake Brukhman. Players submit a book. The program writes the counterfactual life and scores it against the Mars settlement. The sheet below is the rounds kept in [Philosopher_Game.pdf](../Philosopher_Game.pdf). The procedure is in [philosopher_game.md](../philosopher_game.md).
+
+![Philosopher's Game score sheet: the Musk, Altman, and Bezos rounds as printed in the PDF](snapshots/philosophers-game.jpg)
+
+### Fake Scrabble
+
+Sag Harbor, 2023. Invented words on a Scrabble board, scored 1 to 5 by the other players, with a second winner chosen by someone who did not play. The telling is in [fake_scrabble.md](../fake_scrabble.md).
+
+### Infinite Game of Life
+
+The twelve rules in [game_of_life.md](../game_of_life.md). You start with no memory, you move only forward, you name your own winning condition, and a death that has not met it resets you to the start. The playable site named in the README is [infinitegameof.life](http://infinitegameof.life/).
+
+### Questions
+
+Two players, from [10_questions.jarg](../10_questions.jarg). You take turns asking, one question or a set. The game ends when each person has asked and answered ten. A winner, if there is one, is the better questions and answers.
 
 ## Slasha
 

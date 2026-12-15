@@ -167,6 +167,60 @@ A left click places a ball at the cursor. A right click on a ball removes it. Ea
 
 A stage is a set of circles. The stage is complete when every circle contains at least one shark. Completing a stage adds 50 points times the number of circles. After the last stage, the game ends and shows the elapsed time.
 
+## Philosopher's Game
+
+Source: [philosopher_game.md](../philosopher_game.md) and [Philosopher_Game.pdf](../Philosopher_Game.pdf), April 2023. The paper is by Joel Dietz, Peter Suber, and Jake Brukhman. The score sheet in the gallery is those tables, not a later regeneration.
+
+The general move is: what universe results if X is changed at time Y, and how does that universe differ, for the better or the worse, from this one, with respect to Z. In the rounds that were played, X is a book and Z is the Mars settlement. Y has been the gap between Schopenhauer and *Hitchhiker's Guide* for Musk, the creation of OpenAI for Altman, and the books submitted for Bezos in the first week of May 2023.
+
+A player submits a book or an author. The program, written in Jargon, does four things:
+
+1. Find a quote from the author of the book.
+2. Decide how that book would have changed the person's life.
+3. Write two paragraphs. The first carries the quote. The second is the specific life after the reading.
+4. Score how far that life advances the Mars mission.
+
+The Altman round also scored a separate humanity percentage. The Musk positive round, the negative round, and the Bezos round scored only the Mars impact. A fifth round, the children of the world, was played against the same Mars plan. Its summary table and the regenerations printed later in the same PDF do not agree, which the paper already says: the model does not remember one answer, and a new generation comes out with different numbers. The tables kept in the PDF are the ones treated as the result. One example later in the PDF scores *Mein Kampf* at +2% after the kept table scored it at −35%.
+
+The paper also says the model is graded while it grades. A counterfactual that requires the whole of two authors, Leibniz after the complete Confucius in the original languages is the example, is the hard case.
+
+[mars_energy.py](../mars_energy.py) is in the same repo. It mints a reward from energy saved moving mass to Mars. It is not the scoring rule of this game.
+
+## Fake Scrabble
+
+Source: [fake_scrabble.md](../fake_scrabble.md). Sag Harbor, 2023. The file is written as a telling for children. The procedure is this.
+
+You need a Scrabble board, the letter tiles, and more than one player. Each player starts with 7 letters. A play is an invented word. It does not have to be a word in any dictionary. After you play it, you tell the others what it means, as a short story.
+
+The other players score that word from 1 to 5, on whether people would actually use it. Five is the word they most want in the language.
+
+When the tiles are used up and no one can play, add each player's scores. The highest total wins. Then someone who did not play looks at the words and picks a favorite. The player who made that word also wins. The file's examples are *slove* and *boniru*.
+
+## Infinite Game of Life
+
+Source: [game_of_life.md](../game_of_life.md). The README lists this with the site [infinitegameof.life](http://infinitegameof.life/). The site was not opened. These are the rules in the file, numbered as written.
+
+0. You start with no memory.
+1. You move forward in time and never back.
+2. You may keep artifacts, including a memory of an earlier state. Any artifact can disappear. The chance is never zero.
+3. A few artifacts, a name and a location among them, are semi-permanent for one life.
+4. Each step is an action you choose. The action is measured in time.
+5. You have a body. It needs energy, and the energy is food and sleep.
+6. You choose your own winning condition. People outside your own experience may or may not be able to check it.
+7. A record of a past state can be found and loaded, by talking, reading, watching, or another medium.
+8. There is a standard track of those media, and there are rarer ones.
+9. A life can end by starvation, disease, people, or animals.
+10. You do not know all the rules. Some have to be found, including the rules of the world you are born into.
+11. If you die without meeting the winning condition, go back to 0.
+
+## Questions
+
+Source: [10_questions.jarg](../10_questions.jarg). It describes itself as a two-player form of an earlier game called hot seat.
+
+Two players. A turn is a question, or a set of questions, and then the other player answers. The asker may ask five and then take the answers, or ask one at a time. Questions can be about any part of a life. A spread of questions that help the two people know each other is what the file asks for.
+
+The loop stops when each player has asked ten questions and answered ten. A winner, if the players name one, is whoever asked and answered better. The file does not define a numeric score for that quality.
+
 ## Read, and not a closed rule set
 
 *Scinamic*, in [danfinlay/Scinamic](https://github.com/danfinlay/Scinamic), is a design note. The rule it is trying to become is that the technology tree is different every match, so a player who already knows the game still has to find the research paths. The note has not closed into a procedure that decides a winner.
