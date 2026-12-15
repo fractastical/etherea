@@ -24,7 +24,7 @@ Infinite Asteroids (http://crazygames.com/game/infinite-asteroids)
 
 Philosopher's Game (AI training game) 
 
-Zeus Conquers the Universe (card game used in early eth community) 
+Zeus Conquers the Universe (nomic card game used in the early eth community) 
 
 Infinite Game of Life (http://infinitegameof.life/)
 

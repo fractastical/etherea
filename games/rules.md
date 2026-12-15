@@ -221,6 +221,14 @@ Two players. A turn is a question, or a set of questions, and then the other pla
 
 The loop stops when each player has asked ten questions and answered ten. A winner, if the players name one, is whoever asked and answered better. The file does not define a numeric score for that quality.
 
+## Zeus Conquers the Universe
+
+Source: the [README](../README.md), which calls it a nomic card game used in the early Ethereum community, and Joel Dietz's project page, which calls it a party battle in which two people describe why their combination of heroes and weapons will win. The deck and the amendment procedure are not in this repo.
+
+Two players. A play is a combination of hero cards and weapon cards. The player says why that combination wins.
+
+Nomic is the form of the game. A legal move can change the rules, and the changed rules are what the next move is played under. The Philosopher's Game paper says Dietz made several nomic games. This is one of them. How a change is proposed, how it passes, and what the cards say are not written down here.
+
 ## Read, and not a closed rule set
 
 *Scinamic*, in [danfinlay/Scinamic](https://github.com/danfinlay/Scinamic), is a design note. The rule it is trying to become is that the technology tree is different every match, so a player who already knows the game still has to find the research paths. The note has not closed into a procedure that decides a winner.
