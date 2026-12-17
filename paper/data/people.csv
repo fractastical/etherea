@@ -1,0 +1,20 @@
+person,group,ethereum_role,game_credit,coded_games,game_work_2024_2026,status,as_of,source_kind,cite
+Vitalik Buterin,co-founder,"Whitepaper author, co-founder",design,Slasha,no,"On the Ethereum Foundation board; wrote that his influence in it ""will continue to diminish"" and that Ethereum must pass a ""walkaway test""",May 2026,own statement,"buterin2026ef,buterin2026walkaway"
+Gavin Wood,co-founder,"Co-founder, first CTO",design,Milton Keynes,no,"Chief executive of Parity Technologies again since August 2025; presenting JAM, a ""collective computer"" that is ""not owned by anyone""",June 2026,own statement,"parity2025,wood2026jam"
+Jeffrey Wilcke,co-founder,"Co-founder, Go client",design,ASTRA; Strata Zero,yes,"Founder and chief executive of Grid Games since 2018; releasing ASTRA and Strata Zero",November 2026,own statement,"wilcke2026,stratazero"
+Joseph Lubin,co-founder,Co-founder,none,,no,"Chairman and chief executive of MetaMask after Consensys Software Inc. split in two; executive chairman of the new Consensys; chairman of SharpLink",September 2026,organization,"metamask2026split,sharplink"
+Charles Hoskinson,co-founder,Co-founder,backing,,no,"Chief executive and founder of Input Output Group (Cardano, Midnight)",November 2026,organization,iog2026
+Anthony Di Iorio,co-founder,Co-founder,announced,,no,"Announced Andiami and a puzzle game in 2022; no release found; no public posts since early 2023",July 2026,press,"coindesk2022andiami,protos2026"
+Mihai Alisie,co-founder,Co-founder,none,,no,"AKASHA Foundation is winding down; anchor funder of Ethlabs",October 2026,press,"akasha2026,tokenpost2026"
+Amir Chetrit,co-founder,Co-founder,none,,no,"Low public profile",July 2026,press,protos2026
+Alex Van de Sande,contributor,Mist interface,design,Laser Chess; The Wall Maze,no,"Director of the ENS Foundation; published a retrospective on DAOs and a proposal to reform ENS voting",November 2026,own statement,"vandesande2026built,vandesande2026reform"
+Marek Kotewicz,contributor,JavaScript API,design,SharkTime,yes,"Published games in 2024 and 2025; employment not established",March 2025,repository,sharktime
+Bob Summerwill,contributor,C++ client,engineering,,no,"Runs the Early Days of Ethereum archive; left BlockApps in July 2026",October 2026,own statement,summerwill2026
+Karl Gluck,contributor,Research,design,,yes,"Senior principal software engineer at a game studio, after eight years at Riot Games",December 2026,profile,gluck2026
+Joris Bontje,contributor,EtherCasts,design,Sleth,no,"Not established",,none,
+Aaron Davis,application,MetaMask,design,Raindrop,yes,"Published two game repositories in 2026; MetaMask's own history credits him with its first commit, in 2015",July 2026,repository,"raindrop,metamask2026ten"
+Dan Finlay,application,MetaMask,design notes,,no,"Resigned from Consensys in April 2026",April 2026,press,theblock2026finlay
+Cyrus Adkisson,application,Etheria,design,Etheria,no,"Etheria is kept online as an artifact; its source repository was updated in November 2026",November 2026,repository,"etheria,etheriasource"
+Ronan Sandford,application,Etherplay,design,Tug of War; Stratagems,yes,"Still developing Stratagems; the repository was updated in December 2026",December 2026,repository,stratagems
+Matt Hall and John Watkinson,application,"Larva Labs, CryptoPunks",design,,no,"Released Quine, a self-replicating program, in 2025; CryptoPunks passed to the Infinite Node Foundation, which showed them in 2026",April 2026,organization,"larvalabs2025quine,node2026"
+Dieter Shirley,application,"CryptoKitties, ERC-721",design,,no,"Chief system architect at the Flow Foundation since February 2024",December 2026,profile,shirley2026

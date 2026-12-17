@@ -1,0 +1,10 @@
+{
+  "source": "The Grammar of Simulation, paper v0.8 (2026-11-04), Nakajima, Lucca and Kothari",
+  "url": "https://simgrammar.com/",
+  "license": "CC BY 4.0",
+  "dataset_sha256": "f9ac0d88ac86202e2f48efd28caea7807f09bbde00cfb9ae99b2bea5ab38106e",
+  "games": 179,
+  "mechanics": 199,
+  "game_mechanic_edges": 2069,
+  "note": "primary_layer is the family's primary layer from the table in section 4.1 of the paper; games_using and games_core are counted from dist/tables/game_mechanic_matrix.csv (1 supporting, 2 core)."
+}

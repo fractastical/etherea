@@ -1,0 +1,18 @@
+id,game,author,group,year,period,medium,onchain,adjudicator,change,recognition,control,sealed_commit,chance,asset,rival_transfer,win_set_by,rule_source
+slasha,Slasha,Buterin,circle,2011,before,browser,no,machine,none,code,indirect,no,none,no,no,author,source code and tutorial
+milton-keynes,Milton Keynes,Wood,circle,2011,before,board,no,table,none,text,both,yes,shuffle,no,yes,author,2012 review of the rulebook
+laser-chess,Laser Chess,Van de Sande,circle,2001,before,physical table,no,table,none,oral,direct,no,none,no,no,author,designer's own account
+wall-maze,The Wall Maze,Van de Sande,circle,2002,before,browser,no,machine,none,code,direct,no,not stated,no,no,none,designer's own account
+sleth,Sleth,Bontje,circle,2015,during,contract,yes,machine,owner exit,code,indirect,no,block hash,yes,no,author,contract source
+etheria,Etheria,Adkisson,circle,2015,during,contract,yes,machine,declared fixed,code,direct,no,not stated,yes,no,none,project homepage
+tug-of-war,Tug of War,Sandford,circle,2017,during,contract,yes,machine,declared fixed,code,indirect,implied,none,yes,yes,author,2017 studio post
+stratagems,Stratagems,Sandford,circle,2022,after,contract,yes,machine,declared fixed,code,indirect,yes,none,yes,yes,author,official guide
+sharktime,SharkTime,Kotewicz,circle,2025,after,desktop,no,machine,none,code,indirect,no,none,no,no,author,source code
+astra,ASTRA,Wilcke,circle,2026,after,terminal,no,machine,none,code,direct,no,dice,no,no,author,README
+raindrop,Raindrop,Davis,circle,2026,after,browser,no,machine,none,code,indirect,no,none,no,no,author,README
+strata-zero,Strata Zero,Wilcke,circle,2026,after,desktop,no,machine,none,code,direct,no,seed,no,no,none,web manual
+zeus,Zeus Conquers the Universe,Dietz,author,,during,index cards,no,peers,players,oral,direct,no,shuffle,no,no,author,author's statement of the rules
+philosophers-game,Philosopher's Game,Dietz et al.,author,2023,after,language model,no,model,none,text,indirect,no,model,no,no,author,prompt program and 2023 paper
+infinite-game-of-life,Infinite Game of Life,Dietz,author,2023,after,text,no,self,players,text,direct,no,unspecified,no,no,self,rules file
+questions,Questions,Dietz,author,2023,after,conversation,no,peers,none,text,direct,no,none,no,no,players,pseudo-code file
+fake-scrabble,Fake Scrabble,Dietz,author,2023,after,board,no,peers,none,text,direct,no,shuffle,no,no,author,rules file

@@ -1,0 +1,200 @@
+id,name,family,primary_layer,games_using,games_core
+adaptive-threat-scaling,Adaptive threat scaling,risk-failure,Pacing and stakes,9,2
+adjacency-scoring,Adjacency scoring,space-construction,Control,4,1
+advertising-awareness,Advertising and awareness,economy-finance,Dynamics,7,0
+advisors,Advisors,information-legibility,Legibility,6,0
+agent-inspection,Agent inspection,information-legibility,Legibility,5,0
+agent-pathfinding,Agent pathfinding,agents-behavior,Dynamics,9,2
+agent-skills,Agent skills,agents-behavior,Dynamics,35,8
+alerts-feed,Alerts feed,information-legibility,Legibility,3,0
+animal-husbandry,Animal husbandry,biology-health,Dynamics,9,2
+aspiration-wants,Aspirations and wants,agents-behavior,Dynamics,3,1
+async-shared-region,Asynchronous shared regions,multiplayer-persistence,Pacing and stakes,4,1
+attribute-match-engine,Attribute-driven match engine,agents-behavior,Dynamics,3,3
+auctions,Auctions,economy-finance,Dynamics,4,1
+autonomy-levels,Autonomy levels,agents-behavior,Dynamics,3,0
+blueprints,Blueprints,control-automation,Control,11,1
+board-confidence,Board confidence,risk-failure,Pacing and stakes,3,0
+budget-treasury,Treasury and budget,economy-finance,Dynamics,56,6
+byproducts-waste,Byproducts and waste,resources-production,Dynamics,3,1
+care-dependent-development,Care-dependent development,biology-health,Dynamics,2,1
+career-ladder,Career ladder,progression-goals,Pacing and stakes,13,3
+causal-tooltips,Causal breakdown tooltips,information-legibility,Legibility,3,0
+citizen-satisfaction,Citizen satisfaction,governance-policy,Control,10,5
+collection-goals,Collection goals,progression-goals,Pacing and stakes,7,3
+combination-discovery,Combination discovery,progression-goals,Pacing and stakes,2,1
+comparative-histograms,Comparative histograms,information-legibility,Legibility,2,2
+contagion,Contagion,environment-ecology,Dynamics,10,2
+content-sharing,Content sharing,multiplayer-persistence,Pacing and stakes,26,2
+contracts-orders,Contracts and orders,economy-finance,Dynamics,17,7
+conveyor-transport,Conveyor transport,logistics-networks,Coupling,9,6
+corruption-leakage,Corruption leakage,governance-policy,Control,4,0
+creature-care,Creature care,biology-health,Dynamics,7,6
+creature-learning,Creature learning,agents-behavior,Dynamics,5,4
+crime-policing,Crime and policing,risk-failure,Pacing and stakes,6,1
+crisis-countdown,Crisis countdown,time-pacing,Pacing and stakes,10,7
+crop-cultivation,Crop cultivation,resources-production,Dynamics,25,8
+crowd-preferences,Crowd preferences,agents-behavior,Dynamics,6,4
+culture-religion-conversion,Culture and religion conversion,population-lineage,Dynamics,4,0
+customer-value-choice,Customer value choice,economy-finance,Dynamics,8,7
+daily-action-budget,Daily action budget,time-pacing,Pacing and stakes,5,3
+daily-schedules,Daily schedules,agents-behavior,Dynamics,8,3
+data-overlays,Data overlays,information-legibility,Legibility,5,0
+dated-tech-timeline,Dated technology timeline,progression-goals,Pacing and stakes,5,0
+day-night-cycle,Day-night cycle,environment-ecology,Dynamics,20,3
+decoration-beauty,Decoration and beauty,space-construction,Control,11,0
+delegation-to-ai,Delegation to AI managers,control-automation,Control,7,2
+delivery-time-payment,Delivery-time payment,economy-finance,Dynamics,2,0
+deposit-depletion,Deposit depletion,resources-production,Dynamics,5,1
+design-performance-rating,Design performance rating,space-construction,Control,8,6
+designation-orders,Designation orders,control-automation,Control,5,1
+diagnose-repair,Diagnose and repair,operation-procedure,Control,2,2
+diagnosis-treatment,Diagnosis and treatment,biology-health,Dynamics,3,3
+dilemma-cards,Dilemma cards,narrative-generation,Pacing and stakes,7,3
+direct-avatar,Direct avatar control,control-automation,Control,32,9
+dynasty-succession,Dynasty succession,population-lineage,Dynamics,3,2
+education-workforce,Education and workforce,population-lineage,Dynamics,3,0
+elections,Elections,governance-policy,Control,7,4
+embodied-skill-control,Embodied skill control,control-automation,Control,14,6
+equity-buyouts,Equity and buyouts,economy-finance,Dynamics,4,2
+execution-budget,Execution budget,control-automation,Control,4,1
+faction-diplomacy,Faction diplomacy,social-relations,Coupling,15,3
+falling-sand-materials,Falling-sand materials,physics-materials,Substrate,2,2
+fire-spread,Fire spread,environment-ecology,Dynamics,18,0
+flight-aerodynamics,Flight aerodynamics,physics-materials,Substrate,5,4
+fluid-gas-simulation,Fluid and gas simulation,physics-materials,Substrate,11,6
+fluid-pipe-network,Fluid pipe networks,logistics-networks,Coupling,12,3
+fog-of-war,Fog of war,information-legibility,Legibility,13,3
+food-web,Food web,environment-ecology,Dynamics,4,3
+forecasting,Forecasting,information-legibility,Legibility,2,0
+free-placement,Building placement,space-construction,Control,77,18
+generative-content,Generative content on demand,narrative-generation,Pacing and stakes,7,5
+god-powers,God powers,control-automation,Control,5,3
+goods-consumption,Goods consumption,resources-production,Dynamics,17,8
+gossip-propagation,Gossip propagation,social-relations,Coupling,3,2
+habitat-suitability,Habitat suitability,environment-ecology,Dynamics,12,4
+hand-crafting,Hand crafting,resources-production,Dynamics,18,6
+hauling-jobs,Hauling jobs,logistics-networks,Coupling,5,2
+heat-transfer,Heat transfer,physics-materials,Substrate,9,3
+history-chronicle,History chronicle,narrative-generation,Pacing and stakes,2,1
+history-generation,Simulated history generation,world-generation,Substrate,2,2
+hydrology,Hydrology,environment-ecology,Dynamics,4,3
+immigration-attractiveness,Immigration by attractiveness,population-lineage,Dynamics,4,0
+injury-body-model,Injury body model,biology-health,Dynamics,7,4
+interest-groups,Interest groups,governance-policy,Control,6,4
+labor-market,Labor market,economy-finance,Dynamics,5,0
+land-value,Land value,economy-finance,Dynamics,5,2
+lifecycle-aging,Lifecycle and aging,population-lineage,Dynamics,24,5
+loans-debt,Loans and debt,economy-finance,Dynamics,14,0
+loss-on-death,Loss on death,risk-failure,Pacing and stakes,4,1
+machine-boosting,Machine boosting,resources-production,Dynamics,5,0
+material-interactions,Material interactions,physics-materials,Substrate,8,4
+megaproject-sink,Megaproject sink,progression-goals,Pacing and stakes,6,1
+memories-thoughts,Memories and thoughts,agents-behavior,Dynamics,11,5
+milestone-unlocks,Milestone unlocks,progression-goals,Pacing and stakes,24,5
+military-operations,Military operations,conflict-defense,Pacing and stakes,4,4
+modding-api,Modding API,multiplayer-persistence,Pacing and stakes,55,2
+modular-assembly,Modular assembly,space-construction,Control,27,17
+mood-breakdown,Mood and breakdowns,agents-behavior,Dynamics,8,5
+natural-language-interaction,Natural-language interaction,social-relations,Coupling,11,6
+natural-selection,Natural selection,population-lineage,Dynamics,3,3
+needs-decay,Needs decay,agents-behavior,Dynamics,31,17
+negotiation,Negotiation,economy-finance,Dynamics,4,0
+offscreen-life-progression,Off-screen life progression,population-lineage,Dynamics,3,0
+opinion-modifiers,Opinion modifiers,social-relations,Coupling,2,1
+orbital-mechanics,Orbital mechanics,physics-materials,Substrate,2,2
+periodic-ticks,Periodic ticks,time-pacing,Pacing and stakes,4,1
+permadeath,Permadeath,risk-failure,Pacing and stakes,21,3
+persistent-world,Persistent shared world,multiplayer-persistence,Pacing and stakes,7,6
+personality-traits,Personality traits,agents-behavior,Dynamics,26,4
+planetary-climate,Planetary climate,environment-ecology,Dynamics,5,1
+player-driven-market,Player-driven markets,economy-finance,Dynamics,5,2
+player-legislation,Player legislation,governance-policy,Control,2,2
+player-organizations,Player organizations,multiplayer-persistence,Pacing and stakes,5,1
+player-programming,Player programming,control-automation,Control,10,7
+policy-influence-network,Policy influence network,governance-policy,Control,1,1
+policy-toggles,Policy toggles,governance-policy,Control,15,2
+political-capital,Political capital,governance-policy,Control,7,1
+pollution-spread,Pollution spread,environment-ecology,Dynamics,7,2
+population-strata,Population strata,population-lineage,Dynamics,13,8
+power-allocation,Power allocation,resources-production,Dynamics,2,1
+power-grid,Power grid,resources-production,Dynamics,22,7
+procedural-build-assist,Procedural build assist,space-construction,Control,2,2
+procedural-characters,Procedural characters,world-generation,Substrate,7,2
+procedural-checklists,Procedural checklists,operation-procedure,Control,6,2
+procedural-terrain,Procedural terrain,world-generation,Substrate,20,5
+product-development,Product development,economy-finance,Dynamics,4,4
+production-chain,Production chains,resources-production,Dynamics,42,15
+programming-by-demonstration,Programming by demonstration,control-automation,Control,2,1
+projectile-ballistics,Projectile ballistics,physics-materials,Substrate,4,1
+public-transit,Public transit lines,logistics-networks,Coupling,5,2
+pvp-security-zones,PvP security zones,multiplayer-persistence,Pacing and stakes,2,1
+quality-tiers,Quality tiers,resources-production,Dynamics,4,0
+raid-defense,Raid defense,conflict-defense,Pacing and stakes,15,4
+rail-signaling,Rail signaling,logistics-networks,Coupling,5,0
+random-disasters,Random disasters,risk-failure,Pacing and stakes,19,2
+rci-demand,RCI demand,economy-finance,Dynamics,4,3
+real-time-clock,Real-time clock,time-pacing,Pacing and stakes,8,3
+real-world-data-feeds,Real-world data feeds,world-generation,Substrate,4,1
+relationship-values,Relationship values,social-relations,Coupling,21,3
+renewable-regrowth,Renewable regrowth,resources-production,Dynamics,6,0
+reputation,Reputation,social-relations,Coupling,23,5
+request-provider-logistics,Request-provider logistics,logistics-networks,Coupling,2,1
+resource-extraction,Resource extraction,resources-production,Dynamics,32,10
+rigid-body-physics,Rigid-body physics,physics-materials,Substrate,13,10
+rival-firms,Rival firms,economy-finance,Dynamics,8,4
+road-network,Road networks,logistics-networks,Coupling,8,2
+romance-family,Romance and family,social-relations,Coupling,12,2
+room-recognition,Room recognition,space-construction,Control,6,0
+rule-checking-inspection,Rule-checking inspection,operation-procedure,Control,2,2
+scenario-objectives,Scenario objectives,progression-goals,Pacing and stakes,44,4
+scouting-knowledge,Scouting knowledge,information-legibility,Legibility,4,2
+seasonal-world-reset,Seasonal world reset,multiplayer-persistence,Pacing and stakes,2,1
+seasons,Seasons,environment-ecology,Dynamics,16,4
+service-coverage,Service coverage,logistics-networks,Coupling,11,2
+service-queues,Service queues,logistics-networks,Coupling,7,4
+signal-circuits,Signal circuits,control-automation,Control,12,0
+smart-objects,Smart objects,agents-behavior,Dynamics,4,2
+social-exchanges,Social exchanges,social-relations,Coupling,7,2
+soft-body-deformation,Soft-body deformation,physics-materials,Substrate,1,1
+spoilage,Spoilage,resources-production,Dynamics,10,0
+stability-unrest,Stability and unrest,governance-policy,Control,12,3
+staff-hiring,Staff hiring and rosters,economy-finance,Dynamics,17,11
+stat-combat-resolution,Statistical combat resolution,conflict-defense,Pacing and stakes,7,0
+stats-dashboards,Stats dashboards,information-legibility,Legibility,7,0
+stimulus-attraction,Stimulus attraction,risk-failure,Pacing and stakes,2,1
+storage-capacity,Storage and buffers,resources-production,Dynamics,19,0
+storyteller-director,Storyteller director,narrative-generation,Pacing and stakes,3,2
+stress-accumulation,Stress accumulation,agents-behavior,Dynamics,2,2
+structural-integrity,Structural integrity,space-construction,Control,5,2
+subsystem-damage,Subsystem damage,risk-failure,Pacing and stakes,5,1
+supply-demand-pricing,Supply-demand pricing,economy-finance,Dynamics,10,4
+supply-lines,Supply lines,logistics-networks,Coupling,2,1
+surface-work-tools,Surface work tools,operation-procedure,Control,3,3
+survival-meters,Survival meters,biology-health,Dynamics,13,8
+taxation,Taxation,economy-finance,Dynamics,14,1
+tech-tree,Tech tree,progression-goals,Pacing and stakes,44,12
+terraforming,Terraforming,space-construction,Control,21,4
+terrain-deformation,Terrain deformation,physics-materials,Substrate,2,1
+territorial-control,Territorial control,conflict-defense,Pacing and stakes,6,1
+track-laying,Track laying,space-construction,Control,5,1
+trade-routes,Trade routes,economy-finance,Dynamics,17,4
+traffic-congestion,Traffic congestion,logistics-networks,Coupling,6,4
+trait-inheritance,Trait inheritance,population-lineage,Dynamics,7,5
+travel-mode-choice,Travel mode choice,logistics-networks,Coupling,2,0
+triggered-event-chains,Triggered event chains,narrative-generation,Pacing and stakes,19,2
+turn-structure,Turn structure,time-pacing,Pacing and stakes,12,6
+unit-commands,Unit commands,control-automation,Control,18,4
+utility-action-selection,Utility action selection,agents-behavior,Dynamics,18,1
+variable-speed,Pause and speed control,time-pacing,Pacing and stakes,83,1
+vehicle-dynamics,Vehicle dynamics,physics-materials,Substrate,9,7
+vehicle-route-scheduling,Vehicle routes and schedules,logistics-networks,Coupling,10,3
+vertical-layers,Vertical layers,space-construction,Control,9,2
+villager-requests,Villager requests,narrative-generation,Pacing and stakes,3,1
+voxel-destruction,Voxel destruction,physics-materials,Substrate,2,2
+walker-service-delivery,Walker service delivery,logistics-networks,Coupling,2,2
+war-score-peace,War score and peace terms,conflict-defense,Pacing and stakes,5,0
+wear-breakdown,Wear and breakdown,risk-failure,Pacing and stakes,20,4
+weather,Weather,environment-ecology,Dynamics,27,4
+work-priorities,Work priorities,agents-behavior,Dynamics,6,2
+zoning,Zoning,space-construction,Control,10,10
