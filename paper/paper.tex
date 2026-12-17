@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\input{generated/numbers.tex}
+
+\newcommand{\game}[1]{\textit{#1}}
+% \input is not expandable, which breaks a rule placed after it inside a table.
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\newcommand{\head}[1]{\textbf{#1}\enspace}
+\frenchspacing
+
+\title{\textbf{Rules That Finish Themselves:\\ The Games of Early Ethereum Contributors\\ and the Missing Rule of Change}}
+\author{Joel Dietz\thanks{Data, code and sources: \url{https://github.com/fractastical/etherea}, directory \texttt{paper/}. The author took part in the community studied and has a competing interest; see the statements at the end. Draft of 17 December 2026.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Many of the people who built Ethereum between 2014 and 2017 also made games, some before the project existed and some long after. This paper treats those games as evidence of what their makers take a rule to be. It assembles \nGames{} rule sets, \nCircle{} by \nCircleMakersW{} early contributors and \nAuthorW{} by the author, who took part in the same community, each read from a contract, source code, a rulebook review or the designer's own statement. Every rule set is coded on H.~L.~A. Hart's three secondary rules (how the rule is recognized, who may change it, who decides the outcome) and on six procedural variables, and the same rules are fitted to the \catMechanics{}-mechanic vocabulary of the Grammar of Simulation. In all \nCircle{} games by the \nCircleMakersW{} contributors the outcome is computed by a program, a count or a beam of light and is never judged by a person. \nCircleIndirectOrBothC{} of them resolve a contested step only after the player has committed to it. None gives its players a way to change a rule, \nCircleChangeFixedW{} declare their rules fixed, and one gives its owner an exit. The catalog's vocabulary covers little of this. The \nGames{} games take \corpusMeanTags{} catalog mechanics each, against \catMeanTags{} for the catalog's own games, and \nResidue{} of their rules have no name there, among them block-hash entropy, a bonded commit and reveal, trust-weighted issuance, and a vote on handwritten cards. Enumerating the contract of the 2015 slot machine \game{Sleth} shows that it returns exactly \slethReturnFrac{} of every bet. The pattern is then read against proceduralist, mechanism-design and exit-based social philosophies, and against the public record from the 2016 fork to statements made in 2026. The games agree about adjudication and are silent about amendment, and amendment is the question on which their makers later divided. The paper reports where each person stood in December 2026 and states what a sample this small, coded by one reader, cannot support.
+\end{abstract}
+
+\section{Introduction}
+
+In October 2014 Gavin Wood introduced the firm that would write the first version of Ethereum's software. He, Jeffrey Wilcke and Vitalik Buterin were its directors, ``ultimately responsible that the software is built and works'' \citep{wood2014update}. Each of the three has designed a game. Buterin wrote a real-time strategy game, \game{Slasha}, dated 2011, and published its source in 2023 \citep{slasha,coinedition2023}. Wood describes ``co-publishing a strategy board game of my own design'' \citep{woodbio}, a city-building game called \game{Milton Keynes} that was reviewed in 2012 \citep{vanvugt2012}. Wilcke founded a game studio in 2018 and by 2026 was releasing two roguelikes, with the remark that Ethereum was ``a formative chapter --- but games were always the goal'' \citep{wilcke2026}. They are not exceptions. The designer of Mist, Ethereum's early browser and wallet, helped build a board game out of mirrors and a laser in 2001. A slot machine was written for Ethereum before the network launched, by the person behind its video tutorials. The founder of an Ethereum game studio has built contract games since 2017 and describes the rules of the latest as ``immutable'' \citep{stratagems}.
+
+A blockchain is a set of rules that applies itself. So is a game, once the players have sat down. A person who has designed both leaves two kinds of evidence about what they think a rule is. One is what they have said about protocols, which is public, strategic and much studied. The other is the rules they wrote for play, where no investor, attacker or regulator forced a choice. This paper reads the second kind.
+
+The approach has a warrant in game studies. Rules make claims. Bogost calls the practice of arguing through procedures rather than words procedural rhetoric \citep{bogost2007}, and Flanagan and Nissenbaum show how values enter a game through decisions about its mechanics \citep{flanagan2014}. It also has an obvious hazard, which is that anything can be read into a small set of games after the fact. The paper therefore fixes its coding scheme before interpreting, publishes every coded cell with its source, separates what was counted from what is inferred, and gives the evidence against each inference beside the evidence for it.
+
+The contributions are these.
+\begin{enumerate}
+\item A corpus of \nGames{} rule sets by \nCircleMakersW{} early Ethereum contributors and the author, each with a named source (Section~\ref{sec:corpus}).
+\item A coding of each rule set on Hart's rules of recognition, change and adjudication and on six procedural variables (Section~\ref{sec:results}).
+\item A fit of the same rules to the Grammar of Simulation \citep{simgrammar2026}, with the rules that the vocabulary does not name (Section~\ref{sec:grammar}).
+\item The exact expected return of \game{Sleth}, computed from its contract and confirmed against the calculator in its own front end (Section~\ref{sec:stakes}).
+\item A reading of the pattern against the social philosophies it resembles and against what the same people did and said from 2014 to 2026 (Sections~\ref{sec:philosophy} to~\ref{sec:status}).
+\end{enumerate}
+
+The central observation is simple. On the question of who decides an outcome, the contributors' games give one answer: the rule does, with no person in the loop. On the question of who may change a rule, they give no answer at all. The first question was settled in the design of Ethereum. The second produced its first schism in 2016 and is still, in 2026, what the same people argue about.
+
+\section{Background}
+
+\subsection{Games as rule systems}
+
+Suits defines playing a game as ``the voluntary attempt to overcome unnecessary obstacles'' and locates the game in its constitutive rules, which players accept only because accepting them makes the activity possible. He calls that acceptance the lusory attitude \citep{suits1978}. Caillois sorts games by what the rules put at issue, competition (\emph{ag\^on}), chance (\emph{alea}), simulation (\emph{mimicry}) and vertigo (\emph{ilinx}), and by how far they are bound by convention, from free play to rule-bound play \citep{caillois1961}. Salen and Zimmerman distinguish the operational rules a player is told, the constitutive logic beneath them, and the implicit rules of conduct around them \citep{salen2004}. Juul observes that a video game differs from a board game in who upholds the rules: the computer does, so the players need not \citep{juul2005}. That distinction matters throughout this paper, because it means that automatic enforcement is the default of a medium before it is anyone's preference.
+
+\subsection{Rules about rules}
+
+Hart describes a legal system as a union of primary rules, which say what to do, and secondary rules, which are about the primary rules. He names three. A rule of recognition says what counts as a rule of the system. Rules of change say how a rule may be introduced or removed. Rules of adjudication say who decides whether a rule has been broken \citep{hart1961}. A society with primary rules alone is, in his account, uncertain, static and inefficient, and each secondary rule is the remedy for one of those defects. Ostrom's distinction between operational, collective-choice and constitutional-choice rules makes a similar cut for institutions that manage shared resources \citep{ostrom1990}.
+
+Games usually have a rule of recognition (the rulebook, or the source code) and a rule of adjudication (a referee, a count, a program), and no rule of change. Suber's game Nomic is the standard exception. He designed it to illustrate the paradox of a rule that authorizes its own amendment. A move in Nomic is a proposal to change the rules, and the initial rule set divides into rules that are harder and easier to change \citep{suber1990,hofstadter1985}. Nomic matters here for a biographical reason as well as a conceptual one. The author of this paper, by his own account, ran nomic games in the early Ethereum community, and he later wrote a game paper with Suber \citep{dietz2023philosopher}. The tradition that puts the rule of change at the center of play was present in the same rooms as the tradition studied here.
+
+Hirschman's distinction between exit and voice supplies the remaining term. A member who objects to how an organization is run can leave it or can try to change it from within \citep{hirschman1970}. A rule of change is an institution for voice. A system without one leaves exit.
+
+\subsection{Code as rule}
+
+Szabo's 1997 account of the smart contract begins with a vending machine, which takes a coin and dispenses a product by mechanism, with no clerk to trust \citep{szabo1997}. Lessig's ``code is law'' is the general form: software regulates by making some actions impossible instead of forbidden \citep{lessig1999}. De Filippi and Wright call the blockchain version \emph{lex cryptographica} and identify its main difficulty as the absence of the discretion that law keeps for hard cases \citep{defilippi2018}. Studies of the 2016 fork have used exactly that frame. DuPont treats The DAO as a failed experiment in governance by algorithm \citep{dupont2018}, and Reijers and colleagues read the fork through Schmitt's state of exception \citep{reijers2021,schmitt1985}. Critical work on the politics of these designs includes Golumbia, who reads them as cyberlibertarian \citep{golumbia2016}, and Swartz, who separates a strand that distrusts institutions from a strand that wants to rebuild them cooperatively \citep{swartz2018}.
+
+Ethereum's own texts state the ideal directly. In May 2016 its home page offered ``applications that run exactly as programmed without any possibility of downtime, censorship, fraud or third party interference'' \citep{ethereumorg2016}. Buterin's later principle of credible neutrality asks that a mechanism not name particular people or outcomes, that it be open and verifiable, that it be simple, and that it not be changed often \citep{buterin2020neutrality}. Wood's summary of the purpose of the whole enterprise is ``less trust, more truth'' \citep{wood2021wired}.
+
+\subsection{The Grammar of Simulation}
+
+The Grammar of Simulation is a catalog of \catGames{} simulation games tagged with \catMechanics{} mechanics, with \catEdges{} game-to-mechanic tags marked core or supporting \citep{simgrammar2026}. A mechanic in that catalog owns one kind of state and one update rule, must be nameable in more than one game, and must be removable. Mechanics belong to 21 families, and the paper assigns each family a primary layer out of six: substrate, dynamics, coupling, control, legibility, and pacing and stakes. None of the games studied here is in the catalog. It is used as a measuring stick: a vocabulary built by other people for another purpose, against which the rules of these games can be named or found to have no name.
+
+\section{Corpus and method}\label{sec:corpus}
+
+\subsection{People}
+
+The starting list has \nPeople{} people in three groups: the \nFoundersW{} co-founders named by ethereum.org \citep{ethereumorgfounders}; \nContributorGroupW{} people who worked on Ethereum's interfaces, clients or research between 2014 and 2016; and \nApplicationGroupW{} who were building wallets, applications or art on Ethereum by 2017. A person is linked to a game only by a public credit for design or programming. \nFoundersNoCreditC{} of the \nFoundersW{} co-founders have no such credit that could be found, \nFoundersAnnouncedW{} has an announced game with no release, and \nFoundersBackingW{} is credited only as a backer of a studio. The author's own games are added as a separate group for the reason given in Section~\ref{sec:limits}.
+
+\subsection{Rule sets}
+
+A game enters the corpus when its procedure can be read from a source that states it: the contract, the source code, the designer's own account, an official guide, or a review that reports the rulebook. That gives \nGames{} rule sets, \nCircle{} by \nCircleMakersW{} of the contributors and \nAuthorW{} by the author (Table~\ref{tab:corpus}). \nCirclePeriodBeforeC{} of the contributors' games date from before 2014, \nCirclePeriodDuringW{} from 2014 to 2017 and \nCirclePeriodAfterW{} from 2018 or later. \nOnchainC{} run as contracts on a blockchain.
+
+Games with a credit but no readable procedure are left out. They are \game{Gurk}, \game{Project Autobattler}, \game{Squarable}, \game{Evidyon}, \game{Mini Mutants} and \game{CryptoKitties}; two design documents that have not closed into a procedure, \game{Scinamic} and \game{Slime Mold Terrarium}; and engineering credits on other people's games. The full procedures are in \texttt{games/rules.md} in the repository.
+
+\begin{table}[t]
+\centering\small
+\caption{The corpus. The upper block is by early Ethereum contributors and the lower block is by the author. n.d.: no date recorded.}\label{tab:corpus}
+\begin{tabularx}{\textwidth}{@{}l l r l L@{}}
+\toprule
+Game & Maker & Year & Medium & The rules were read from \\
+\midrule
+\tabinput{generated/tab_corpus.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Coding}
+
+Each rule set is coded on nine variables. The first three are Hart's.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.2em]
+\item \textbf{Recognition.} Where the authoritative statement of the rules lives: in code, in a text, or in what the players were told. It is kept in the data file and is not a column of Table~\ref{tab:coding}.
+\item \textbf{Adjudication.} What decides a contested outcome: a program; a count or a physical event that the players read off the table; a language model; other players; or the player alone.
+\item \textbf{Change.} What the rules say about changing the rules: nothing; that they are fixed; that an owner may end the game; or that the players write part of them.
+\item \textbf{Control.} \emph{Indirect} when the player sets conditions (orders, bids, stakes, weights) and the rule then produces the contested result without a further move from that player. \emph{Direct} when the player's move is itself the change of state. Games judged by people are coded direct, because the player argues the result in person.
+\item \textbf{Sealed move.} Whether a player's choice is fixed and hidden from rivals before it is resolved.
+\item \textbf{Chance.} The source of randomness, if any.
+\item \textbf{Asset.} Whether play requires or creates a transferable asset under the rules: a bet, a stake, a deposit or an owned tile. The coding follows the rule and not the deployment; \game{Tug of War}, for one, ran on test networks.
+\item \textbf{Pays rival.} Whether a rule moves value from one player to another as part of resolving a move.
+\item \textbf{Goal.} Who sets the winning condition: the rules, the player, the players together, or nobody.
+\end{itemize}
+
+\subsection{Fitting to the Grammar}
+
+A catalog mechanic is tagged on a game only when the state and the update in the game's rules are the ones that mechanic owns, and it is marked core when the game would be a different game without it. A rule that is not one of the \catMechanics{} is recorded as residue with its own state and update. Layers are counted by the primary layer that the Grammar assigns to the mechanic's family, for the corpus and the catalog alike.\footnote{The tag sheet in the repository, \texttt{games/grammar.md}, also gives a reading of the layer at which each rule works in its own game. That reading differs from the family's primary layer for four mechanics and is not used here.}
+
+\subsection{Procedure and reproducibility}
+
+The coded cells are in \texttt{paper/data/}. One script, \texttt{analysis.py}, reads them and writes every count, table and figure in this paper. The corpus was assembled, read and coded in one pass by an AI coding agent directed by the author, and then checked by the author. There was no second coder and no measure of agreement. Section~\ref{sec:limits} returns to what that costs.
+
+\section{Results}\label{sec:results}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\caption{The coding. Tags: number of Grammar of Simulation mechanics the rule set takes. n.s.: not stated in the source read. ``Implied'': the source describes simultaneous choices and does not say how they are hidden.}\label{tab:coding}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l l l l l l l l l r@{}}
+\toprule
+Game & Decided by & Control & Sealed & Chance & Asset & Pays rival & Change & Goal set by & Tags \\
+\midrule
+\tabinput{generated/tab_coding.tex}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Who decides}
+
+In all \nCircleNoHuman{} of the contributors' games, no person judges an outcome (Table~\ref{tab:coding}, Figure~\ref{fig:timeline}). In \nCircleProgramW{} a program computes it. In the other \nCircleCountW{} the players read it off the table: \game{Milton Keynes} is won by the count of income blocks, and \game{Laser Chess} by a beam that either reaches a tube and lights it or does not. Nothing in these \nCircle{} rule sets asks anyone to assess, interpret or vote. Recognition follows the same line. In \nCircleRecCodeW{} of the \nCircle{} the authoritative statement of the rules is the code itself, and in none of the author's is it code: there it is a text file or what the players were told.
+
+The author's \nAuthorW{} games are the reverse. In \nAuthorHumanW{} the outcome rests with people: the other players vote in \game{Zeus Conquers the Universe}, score an invented word from 1 to 5 in \game{Fake Scrabble}, and name a winner only if they choose to in \game{Questions}, and in the \game{Infinite Game of Life} the player sets and assesses their own winning condition. In the fifth, the \game{Philosopher's Game}, a language model scores each move, and the published record of play notes that the same move scored again can receive a different number \citep{dietz2023philosopher}.
+
+The split is exact, and it cannot be given a test statistic that means anything. It coincides with a single author and largely with a difference of medium, since most of the contributors' games are software and most of the author's are played in conversation. What the table supports is a description. Wherever one of these \nCircleMakersW{} people wrote a rule for play, they wrote one that needs no judge.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_timeline.pdf}
+\caption{The \nGames{} rule sets by year, marked by what decides the outcome. The contributors' games are above the dashed line and the author's below. \game{Zeus Conquers the Universe} was played in the early community and its year was not recorded.}\label{fig:timeline}
+\end{figure}
+
+\subsection{Commit, then the rule answers}
+
+\nCircleIndirectC{} of the contributors' \nCircle{} games are coded indirect, and \nCircleBothW{} more is indirect in its auctions. In \game{Slasha} the player orders destinations and never an attack; units choose targets and fire on their own, and a level opens paused so that the formation is set before anything moves (Figure~\ref{fig:frames}). In \game{Milton Keynes} bids are made blind. In \game{Sleth} the bet is recorded in one transaction and the result is fixed by the hash of a block that does not yet exist. In \game{Stratagems} a move is committed during 23 hours and revealed in one, and the guide states that the order in which reveals arrive does not change the result \citep{stratagems}. In \game{Tug of War} each player chooses how many units to send and the larger number wins the round. In \game{SharkTime} the player places bait and the sharks steer themselves. In \game{Raindrop} the player sets trust weights and the issuance rule pays out in later rounds.
+
+The other \nCircleDirectW{} are direct, and they include both of Wilcke's roguelikes, in which the world waits for the player's move. Indirect control is the most common form in this corpus. It is not a signature shared by everyone in it.
+
+Two related variables point the same way with less force. A fully sealed move appears in \nSealedW{} games and is implied in \nSealedImpliedW{} more. Chance is absent from \nCircleChanceNoneW{} of the \nCircle{}, and \game{Slasha} in particular computes damage from slope, facing and an inaccuracy share with no random draw anywhere in its source. Where chance does appear, it tends to come from somewhere the player can inspect and cannot choose: a block hash, a shuffled stack, a seed that regrows the same city.
+
+\begin{figure}[t]
+\centering
+\includegraphics[height=1.62in]{figures/slasha.png}\hfill
+\includegraphics[height=1.62in]{figures/sleth.png}
+\caption{Left: \game{Slasha} \citep{slasha}, a campaign level run from the published source after a single key press; the units choose targets and fight unaided. Right: one spin of \game{Sleth} \citep{sleth} in the repository's offline page, stop number 21873, on which line~5 pays~2. The reel art is credited in the frame.}\label{fig:frames}
+\end{figure}
+
+\subsection{Stakes, payment and the exact return of \game{Sleth}}\label{sec:stakes}
+
+\nAssetC{} games put a transferable asset into play, and they are exactly the \nOnchainW{} that run as contracts. In \nRivalW{} games a rule moves value between players while resolving a move. In \game{Milton Keynes} the winner of a permit auction pays the bid to the player who bid and lost, so that taking a site funds the rival. In \game{Stratagems} a land that falls to zero life pays its deposit to the neighboring lands of other factions. In \game{Tug of War} the stake goes to whoever leads by three rounds. No judge awards any of these sums. The transfer is the resolution.
+
+\game{Sleth} shows how complete such a rule can be, and where it stops. The contract holds three reels of 32 stops as byte strings, five pay lines and a pay table. A spin costs 1, 3 or 5 ether for 1, 3 or 5 lines. The stop is the hash of a later block, the round number and the word \texttt{sleth}, reduced modulo $32^3$. Because $32^3$ divides $2^{256}$, a uniform hash makes each of the \slethStops{} stops equally likely, and the expected return can be enumerated instead of estimated. A transcription of the contract's \texttt{calc\_reward} gives
+\[
+\text{expected payout per ether bet} \;=\; \frac{3697}{4096} \;\approx\; 0.9026
+\]
+for the 1-, 3- and 5-line bets alike, a house edge of \slethEdgePct{}\%. A 1-line bet pays something on \slethHitOne{}\% of stops, a 3-line bet on \slethHitThree{}\% and a 5-line bet on \slethHitFive{}\%; the largest single payouts are \slethMaxOne{} and \slethMaxFive{} ether. The front end in the same repository has a button that runs the same enumeration in its own JavaScript, and it prints 90.2587890625, which is \slethReturnFrac{} as a percentage. The transcription also reproduces the spin in Figure~\ref{fig:frames}.
+
+The edge is therefore a public constant of the rule and not a property of an operator. Three things in the same contract sit outside that arithmetic. A win must be claimed by the same player within 255 blocks, after which the block hash is no longer available. As we read the code, the contract does not check its balance before paying, so a payout larger than the balance would fail with the round already marked done. And the owner may call \texttt{suicide()} at any time and take the balance. The pay table is exact. Whether it is honored depends on a bankroll and an owner that the pay table does not mention. The companion contract in the repository, which sells random numbers to other games, closes one such gap with a bond: a provider locks 1 ether on a hashed value and recovers it only by revealing the value on time.
+
+\subsection{The rule of change}\label{sec:change}
+
+None of the contributors' \nCircle{} games gives its players a procedure for changing a rule. \nCircleChangeNoneC{} say nothing on the subject. \nCircleChangeFixedC{} say the rules are fixed: \game{Etheria} ``cannot be altered against its owners' will or destroyed, not even by its creator'' \citep{etheria}; \game{Stratagems} has rules that ``are immutable''; and \game{Tug of War} was announced as ``a game that can't be censored\ldots{} An unstoppable game'' \citep{tugofwar2017}. One, \game{Sleth}, gives a power over the whole game to its owner. The nearest thing to an invitation is outside the rules: Van de Sande writes of \game{Laser Chess} that the rules they used were plain and that someone else should feel free to write better ones \citep{vandesande2001laser}.
+
+In \nAuthorChangePlayersW{} of the author's \nAuthorW{} games the players write part of the rules. In \game{Zeus Conquers the Universe} every card is a blank index card filled in by a player, the winning combination is retired to a wall, and the players then write new cards for the next round. In the \game{Infinite Game of Life} each player chooses the condition under which they win.
+
+Silence about amendment is the ordinary condition of games and is not distinctive in itself. In the Grammar's catalog, a mechanic by which players legislate appears in \nLegislationCatalog{} of \catGames{} games (\pctLegislationCatalog{}\%). Section~\ref{sec:amendment} argues that the silence becomes interesting only in the light of what these particular people went on to build.
+
+\subsection{Fit to the Grammar of Simulation}\label{sec:grammar}
+
+The \nGames{} rule sets take \nTags{} tags across \nTagMechanics{} of the catalog's \catMechanics{} mechanics, and \nTagsCore{} of the tags are core (Table~\ref{tab:tags}). That is \corpusMeanTags{} mechanics per game, with a maximum of \corpusMaxTags{}. The catalog's own games carry between \catMinTags{} and \catMaxTags{}, with a mean of \catMeanTags{} and a median of \catMedianTags{}, and only \catGamesAtOrBelowCorpusMax{} of the \catGames{} carry \corpusMaxTags{} or fewer (Figure~\ref{fig:grammar}b). \nZeroTagC{} of the \nGames{} games take no catalog mechanic at all: \game{Sleth}, \game{Etheria}, \game{Raindrop}, \game{SharkTime}, \game{Fake Scrabble} and \game{Questions}.
+
+\begin{table}[t]
+\centering\small
+\caption{Catalog mechanics found in the corpus, with their prevalence in the catalog's \catGames{} games. Layer is the primary layer of the mechanic's family in the Grammar of Simulation \citep{simgrammar2026}.}\label{tab:tags}
+\begin{tabular}{@{}l l r r r r@{}}
+\toprule
+ & & \multicolumn{2}{c}{These \nGames{} games} & \multicolumn{2}{c}{Catalog} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Mechanic & Layer & Games & Core & Games & \% \\
+\midrule
+\tabinput{generated/tab_tags.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_grammar.pdf}
+\caption{The corpus against the catalog. (a) Share of mechanic tags by the primary layer of the mechanic's family. (b) Catalog mechanics per game. Data for the catalog: The Grammar of Simulation, v0.8, CC~BY~4.0.}\label{fig:grammar}
+\end{figure}
+
+Where the tags fall is as informative as how few there are (Figure~\ref{fig:grammar}a). \pctLayerPacing{}\% of the corpus's tags are in families whose primary layer is pacing and stakes, against \pctCatLayerPacing{}\% in the catalog. \pctLayerDynamics{}\% are in dynamics, against \pctCatLayerDynamics{}\%. The single most common mechanic is turn structure, in \nTurnCorpus{} of \nGames{} games (\pctTurnCorpus{}\%); in the catalog it is in \nTurnCatalog{} of \catGames{} (\pctTurnCatalog{}\%), and the catalog's most common mechanic, pause and speed control, is in \nPauseCatalog{} (\pctPauseCatalog{}\%). These games spend their rules on when a move counts and what it puts at risk. They spend little on the simulated stocks, agents and economies that fill the catalog.
+
+The comparison needs a caution. The catalog was built from simulation games chosen for dense simulation, and a slot machine or a parlor game was never going to look like one. The fit does not show that these games are deficient. It shows which of their rules another field already has words for.
+
+Table~\ref{tab:residue} lists the \nResidue{} rules that have no name in the catalog. \nResidueCommitmentAndEntropyC{} concern commitment and entropy: a result bound to a block hash, a bond that is forfeited when a secret is not revealed, a comparison of committed numbers, and the rule that two deposits on one square in one epoch produce a land that belongs to nobody. \nResidueIssuanceAndOwnershipC{} concern issuance and ownership. \nResidueRuleChangeByPlayersC{} let players write the game, and \nResidueHumanJudgmentW{} more rest on a human judgment. \nResidueGeometryAndPhysicsC{} are rules of geometry or physics, and \nResidueOtherW{} fits none of these. The first three groups are the vocabulary of blockchains and of nomic, and none of it is in a catalog of \catMechanics{} mechanics drawn from \catGames{} games.
+
+\begin{table}[p]
+\centering\footnotesize
+\caption{Rules in the corpus that are not among the catalog's \catMechanics{} mechanics, with the state each one owns and its update.}\label{tab:residue}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{1.45in} L@{}}
+\toprule
+Game & Rule & State and update \\
+\midrule
+\tabinput{generated/tab_residue.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The social philosophies the pattern resembles}\label{sec:philosophy}
+
+Resemblance is the right word. A game does not prove that its maker holds a doctrine. The claim of this section is narrower: each coded feature has a recognizable counterpart in a body of thought, and in most cases the same people have stated that body of thought elsewhere in their own words.
+
+\subsection{The impartial procedure}
+
+A rule that computes its outcome is a rule that cannot play favorites. Weber saw this as the defining virtue and the defining coldness of bureaucratic administration, which proceeds \emph{sine ira et studio}, without anger or partiality and without regard for persons \citep{weber1978}. Hayek made a political ideal of it: law as general rules, known beforehand and applied whatever the case in hand \citep{hayek1960}. Szabo's vending machine is the same ideal with the official removed \citep{szabo1997}.
+
+The contributors' games are small vending machines. The texts their makers wrote about Ethereum say the same thing as the rules they wrote for play. Applications ``run exactly as programmed'' \citep{ethereumorg2016}. A neutral mechanism does not name people or outcomes \citep{buterin2020neutrality}. The aim is ``less trust, more truth'' \citep{wood2021wired}. Hoskinson's phrase for what Ethereum sold, written in protest in 2016, is the most Weberian of all: ``a guarantee of computational apathy'' \citep{hoskinson2016}. A transcript of a February 2014 meetup preserved in the author's repository records the principle at its plainest. Asked about reproducibility, the speaker answers that contracts ``would need to be fully deterministic.'' ``No exceptions?'' ``Right, no exceptions'' \citep{meetup2014}.
+
+\subsection{Incentives inside the rule}
+
+The second counterpart is mechanism design, the practice of writing rules so that self-interested play produces the intended result without supervision. Sealed bidding is its classic instrument \citep{vickrey1961}, and \game{Milton Keynes} is built on it: one auction in which every bid is paid whether it wins or not, and another in which the winner compensates the loser. A design in which the penalty is part of the rule, with nobody needed to impose it, recurs across the corpus and across the years: the paid loser in \game{Milton Keynes} (2011), the forfeited bond in the entropy contract beside \game{Sleth} (2015), the stake in \game{Tug of War} (2017), and the lost deposit for a move not revealed in \game{Stratagems}. Between the first and second of these, in January 2014, Buterin proposed Slasher, ``a punitive proof-of-stake algorithm'' in which a participant who signs two blocks at the same height loses a deposit \citep{buterin2014slasher}.\footnote{The names \game{Slasha} and Slasher are similar. Nothing in the sources connects them.} \game{Raindrop} turns a published reputation algorithm, EigenTrust \citep{kamvar2003}, into six puzzles about where newly issued tokens flow.
+
+\subsection{Exit before voice}
+
+The third counterpart is Hirschman's exit. Buterin's own account of what turned him toward decentralization is a story about a rule of change. He played World of Warcraft until the operator ``removed the damage component from my beloved warlock's Siphon Life spell. I cried myself to sleep, and on that day I realized what horrors centralized services can bring. I soon decided to quit'' \citep{buterinaboutme}. The grievance is an amendment made by one party. The response is to leave. The design that follows from that story does not give players a share in amending the rules. It removes the power to amend. \game{Etheria}'s promise that not even its creator can alter it, and the description of \game{Stratagems} as an autonomous world that is ``permission-less and persistent'' \citep{stratagems,ludens2022}, are that design carried into games. \game{Stratagems} even builds exit into play: a land that reaches full life may be withdrawn with its deposit.
+
+The fiction of \game{Slasha} belongs to the same family of concerns, though fiction is weaker evidence than rules. Its Rebellion campaign opens on a government that grows ``more restrictive, taking away freedoms one by one and arbitrarily arresting people,'' with a terrorist movement as the excuse \citep{slasha}.
+
+\subsection{The lusory attitude made unnecessary}
+
+For Suits, a game exists because its players choose to respect rules they could break. Software removes part of that choice and a contract removes nearly all of it. In \game{Sleth} a claim from the wrong address is not a foul. It simply returns an error code. One consequence is that the cheat, who breaks a rule while pretending to follow it, has no role left. What takes the cheat's place is the exploit, the move that the rule permits and its authors did not intend. Suits's framework has no word for a player who follows every rule and is still said to have wronged the game. The events of 2016 turned on exactly that figure.
+
+\subsection{The other tradition: nomic}
+
+Against all this stands the tradition that makes the rule of change the object of play. \game{Zeus Conquers the Universe} is, by the author's description, a nomic card game used in the early Ethereum community. Its players write the cards, argue for 90 seconds why their hero and weapons defeat another's, and are judged by the votes of those not in the challenge. In Caillois's terms it joins contest to make-believe and leaves the verdict to rhetoric. Nothing in it could be computed.
+
+That tradition was not foreign to Ethereum's founding documents. The white paper's sketch of a decentralized autonomous organization is a rule of change in miniature: ``The simplest design is simply a piece of self-modifying code that changes if two thirds of members agree on a change'' \citep{buterin2014whitepaper}. The February 2014 transcript walks through that contract, with its three kinds of message to propose, vote and finalize, and records one remark from Buterin against it: ``leave this for homework, 2/3rds voting system'' \citep{meetup2014}. Too much should not be hung on a note taken at a meetup. But the placement is accurate as a description of the design. Amendment by vote was offered as something an application could build for itself. It was not a rule of the platform. A text by the author from April 2014 in the same repository argues for ``programmable governance'' with elected boards, which shows that the opposite emphasis was available in the same community in the same months, and also that the author's interest in it predates this paper.
+
+\section{The record after the games: amendment}\label{sec:amendment}
+
+\subsection{2016: the irregular state change}
+
+In June 2016 a contract called The DAO, which held a large share of all ether, was drained by a caller who invoked its own functions in a sequence its authors had not foreseen \citep{dupont2018}. The response was a change to the protocol itself. Buterin's announcement describes block 1,920,000 as containing ``the execution of an irregular state change'' that moved about 12 million ether to a recovery contract, and a second post says the Foundation had ``committed to support the community consensus on the admittedly difficult hard fork decision'' \citep{buterin2016fork,buterin2016onward}. Wood's company at the time, Ethcore, shipped a client that followed the fork by default and wrote that ``the decision rests, as always, with the users'' \citep{ethcore2016}. Hoskinson, who had left the project in 2014, objected that the fork replaced the paradigm with ``code is usually law until it's not,'' and added, ``I did not sign up for the paradigm of code is sometimes law'' \citep{hoskinson2016}. The unaltered chain continued as Ethereum Classic.
+
+In Hart's terms the system had rules of recognition and adjudication of great precision and no rule of change, and when a change was wanted it had to be improvised. In Schmitt's terms someone decided on the exception \citep{schmitt1985,reijers2021}. In Hirschman's terms the dissenters were offered exit, and took it. None of this was foreshadowed by a mechanism in any of the games, because none of the games has such a mechanism. What the games do share with the event is its premise: that a rule should finish what it starts, and that a person stepping in is an anomaly to be explained.
+
+\subsection{2026: three answers}
+
+Ten years later the people in this corpus who still lead systems have given three different answers to the question the games left open (Table~\ref{tab:amendment}).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{The rule of change in the games, in 2016 and in 2026, for four people in the corpus. Each cell is a statement by the person or their organization, or a documented property of a system they founded.}\label{tab:amendment}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{1.05in} >{\raggedright\arraybackslash}p{1.75in} L@{}}
+\toprule
+Person & In their game & 2016 & 2026 \\
+\midrule
+Buterin & \game{Slasha}: nothing stated & Announced the fork as ``an irregular state change'' \citep{buterin2016fork} & Ethereum ``must pass the walkaway test'' and be able to ``ossify if we want to'' \citep{buterin2026walkaway}; the Foundation's mandate calls for ``governance minimization'' \citep{efmandate2026} \\
+\addlinespace
+Wood & \game{Milton Keynes}: nothing stated & Ethcore's client followed the fork by default: ``the decision rests, as always, with the users'' \citep{ethcore2016} & Polkadot changes its own logic by on-chain referendum, with no hard fork \citep{polkadot2026upgrades}; its governance is renamed ``DOT DAO'' \citep{wood2026jam} \\
+\addlinespace
+Hoskinson & No game credit & Opposed the fork: ``I did not sign up for the paradigm of code is sometimes law'' \citep{hoskinson2016} & Cardano, built by the company he leads, ratified a written constitution on chain in February 2025 and amended it in January 2026 \citep{cardano2025constitution} \\
+\addlinespace
+Van de Sande & \game{Laser Chess}: others may write better rules & Not established & Of the ENS DAO: ``people are hard to govern, even under the best rules''; proposes to reform its voting by delegation \citep{vandesande2026built,vandesande2026reform} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The first answer is to need no rule of change. Buterin wrote in January 2026 that ``Ethereum itself must pass the walkaway test'' and ``must get to a place where we can ossify if we want to'' \citep{buterin2026walkaway}. The Foundation's mandate of March 2026 says that ``security also means governance minimization; no social layer should override protocol guarantees lightly'' \citep{efmandate2026}. This is the position of \game{Etheria} and \game{Stratagems} applied to the protocol, and the last clause reads as a comment on 2016.
+
+The second answer is to write the rule of change into the system. Polkadot, which Wood founded after leaving Ethereum, stores its own logic on chain and replaces it by referendum without a fork \citep{polkadot2026upgrades}. In June 2026 Wood renamed that governance ``DOT DAO'' and described its newest machine as a collective computer that is ``not owned by anyone'' \citep{wood2026jam}. Cardano, built by the company Hoskinson leads, ratified a constitution by on-chain vote in February 2025 and has since amended it by the same procedure \citep{cardano2025constitution}. The co-founder who in 2016 refused ``code is sometimes law'' now leads the builder of a chain with a constitution and an amendment process. In Suber's sense these are nomics: systems whose rules provide for their own revision.
+
+The third answer is that a rule of change, once built, has to be governed in turn. Van de Sande's retrospective of June 2026 is the most direct statement by anyone in the corpus. ``We wanted organizations that would live in the cloud and only follow hard rules.'' Of the ENS DAO, which he helps direct: ``transparent, hard rules, uncorruptable. But the problem is that people are hard to govern, even under the best rules. And we ended up reinventing a lot of existing governance structures to fix our own failings'' \citep{vandesande2026built}. A week later he proposed to repair that DAO's voting, where by his account one delegate could outvote the next fifty \citep{vandesande2026reform}. That is Hart's observation reached from the other side: a system of primary rules needs secondary rules, and secondary rules need people.
+
+\section{What can be projected}\label{sec:projection}
+
+To project is to extend a pattern beyond its evidence, and it is also to see oneself in other people. Both senses are hazards here. This section states each inference with what supports it, what cuts against it, and how far it should be trusted. The inferences concern a group and its artifacts. They are not claims about any one person's mind.
+
+\head{P1. Outcomes should be computed and not judged.} \emph{For:} all \nCircle{} games; the same value stated in Ethereum's own texts by the same people. \emph{Against:} software enforces its own rules by default \citep{juul2005}, so for \nCircleProgram{} of the \nCircle{} this is the medium's property; only the two table games show a choice. \emph{Standing:} secure as a description, weak as independent evidence of a preference. The evidence of preference is the agreement between the games and the texts.
+
+\head{P2. The player commits and the rule finishes.} \emph{For:} \nCircleIndirectOrBoth{} of \nCircle{} games, including Buterin's and Wood's, both made before Ethereum existed. \emph{Against:} \nCircleDirect{} of \nCircle{} are direct, including everything by Wilcke; autobattlers and auction games are established genres that many people make. \emph{Standing:} moderate. It is the best candidate for a taste that preceded the protocol, since \game{Slasha} and \game{Milton Keynes} cannot have been shaped by it.
+
+\head{P3. Consequences belong inside the rule.} \emph{For:} payment or forfeiture as resolution in \nRivalW{} games and in two bonded procedures; Slasher in 2014. \emph{Against:} it is confined to Wood, Bontje, Sandford and Buterin's protocol work, and the other makers show none of it. \emph{Standing:} moderate for those four and unsupported as a group trait.
+
+\head{P4. Chance should be external and inspectable.} \emph{For:} no chance in \nCircleChanceNone{} of \nCircle{}; a block hash, a shuffle or a seed elsewhere; a deterministic combat model in \game{Slasha}. \emph{Against:} \game{ASTRA} resolves combat with dice in the ordinary way; two sources do not state the source of chance. \emph{Standing:} weak to moderate.
+
+\head{P5. Rules stay fixed, and the remedy for a bad rule is to leave.} \emph{For:} no rule of change in any of the \nCircle{}; fixity declared in \nCircleChangeFixedW{}; Buterin's account of quitting a game over an amendment; the 2016 split, in which the dissenters left. \emph{Against:} almost no game has a rule of change, so the silence is the base rate; by 2026 two co-founders lead systems with explicit amendment procedures. \emph{Standing:} the games support only the weak form, that these makers did not think of amendment as part of a game. The later record shows the group dividing on it.
+
+\head{P6. Games were not a phase.} \emph{For:} \nPeopleGameWork{} of the \nPeople{} people did game work between 2024 and 2026, one co-founder runs a game studio, and Buterin republished his game twelve years after writing it. \emph{Against:} the list was drawn up by looking for game credits. \emph{Standing:} strong as a statement about these people and uninformative about Ethereum contributors in general.
+
+\head{What cannot be projected.} The games say nothing about the \nFoundersNoCreditW{} co-founders with no game credit. They say nothing reliable about people whose only credit is engineering on a team production. For the games made after 2017 the direction of influence is unknown and probably runs from Ethereum to the game. And for the reason given in the statement of competing interests, this paper draws no inference at all about Lubin, Davis or Finlay.
+
+\section{Where they are, December 2026}\label{sec:status}
+
+Table~\ref{tab:people} gives the most recent public position that could be established for each person, with the date and kind of source. \nPeopleOwnStatementC{} of the \nPeopleRows{} entries rest on the person's own statement, and one could not be established at all. The table is a record of roles and not a judgment of anyone's success.
+
+\begin{table}[p]
+\centering\footnotesize
+\caption{The people, their game credit, and their most recent public position as of December 2026. An italic credit is a game in the corpus. The date is that of the source and not of the role.}\label{tab:people}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.6in} >{\raggedright\arraybackslash}p{1.1in} L >{\raggedright\arraybackslash}p{0.95in}@{}}
+\toprule
+Person & Game credit & Position & Source date \\
+\midrule
+\tabinput{generated/tab_people.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three things stand out. First, the games continued. Wilcke released two roguelikes in 2026. Kotewicz published games in 2024 and 2025. Sandford's \game{Stratagems} repository was still being updated in the week this paper was written. Davis published two game repositories in 2026, and Gluck works at a game studio after eight years at another. At least two of the 2026 games say in their repositories that they were built with AI coding agents.
+
+Second, the three directors of 2014 have each moved away from directing Ethereum, in different directions. Wilcke left for games. Wood leads a different protocol and, in 2025, returned as chief executive of the company that builds it \citep{parity2025}. Buterin remains on the Foundation's board and wrote in May 2026 that his ``influence within the organization will continue to diminish,'' a development he welcomed \citep{buterin2026ef}.
+
+Third, the positions on amendment in Table~\ref{tab:amendment} are current. The person most associated with Ethereum is arguing for a protocol that can stop changing. Two of the co-founders who left lead systems that change by vote. And the person who designed Mist is repairing a voting system. The question the games did not ask is the one their makers are still answering.
+
+\section{Limitations}\label{sec:limits}
+
+\head{Sample.} There are \nGames{} rule sets by \nMakersW{} people. The list of people was built by looking for game credits among known contributors, so it cannot say how common game-making is among them, and it favors people whose work is still online.
+
+\head{Dating.} Only the \nCirclePeriodBeforeW{} games that contributors made before 2014 can be read as evidence of dispositions that preceded Ethereum. Two of them are by one person. The \nCirclePeriodAfterW{} made after 2017 are by people who had already spent years building a rule-executing machine.
+
+\head{Medium.} Most of the contributors' games are software and most of the author's are not. Automatic adjudication is the default of software. The clearest result in the paper is therefore confounded with medium, and the paper relies on the agreement between games and texts, and on the two table games, to say anything beyond description.
+
+\head{One author as the contrast.} The games that show human adjudication and player-written rules are all by the author of this paper. They are included because they exist in the same repository and were, in one case, played in the same community, and they are reported separately throughout. A contrast drawn from one person, who is also the person drawing it, is an illustration and not a comparison group.
+
+\head{Sources.} \game{Milton Keynes} was read from a review and not the rulebook. The contracts of \game{Etheria}, \game{Stratagems} and \game{Tug of War} were not read line by line, and the coding relies on their makers' published descriptions. \game{Zeus Conquers the Universe} is known only from the author's statement of its rules. \game{Raindrop}'s repository states that it includes contributions by AI, so the account that hosts it does not establish sole authorship.
+
+\head{Coding.} One reader, an AI coding agent, coded every cell. The author corrected the rules of his own games and has not recoded the rest. There is no second coder and no agreement statistic. Some variables require judgment, control above all. Every cell is published so that a reader can recode it.
+
+\head{The catalog.} The Grammar of Simulation covers simulation games. Low coverage of a slot machine or a parlor game says as much about the catalog's scope as about the games.
+
+\head{Status.} The table of positions relies in places on press reports and public profiles, which may be out of date. One person's position could not be established.
+
+\section{Conclusion}
+
+The people who built Ethereum's first software made games in which a player commits and a rule finishes the outcome, with no judge. That is the rule Ethereum promised: applications that run exactly as programmed. The games do not contain a rule for changing the rules, and neither did the protocol. The whitepaper offered amendment by vote as something an application might build, and a meetup transcript shows it being left as homework. In 2016 the homework came due. In 2026 the same people give three answers to it: make the protocol need no amendment, write amendment into the chain, or accept that an amendment procedure is an institution that needs tending like any other.
+
+Two things follow for further work. The first is a test. The claim that these makers' rules need no judge is cheap for software. It would be informative for a matched set of games by people of similar background who did not build blockchains, coded blind by more than one reader. The second is a vocabulary. \nResidueC{} rules in \nGames{} games had no name in a catalog of \catMechanics{} mechanics, and most of them are about commitment, entropy, issuance and amendment. A grammar of those rules, for games and for the systems that grew up beside them, has not been written.
+
+\section*{Statements}
+
+\head{Data and code.} The rule sets, the coded data, the analysis script and the sources for this paper are in the repository named on the first page. Catalog data are from The Grammar of Simulation by Yohei Nakajima, Pedro Lucca and Shrey Kothari, paper v0.8, dataset SHA-256 \texttt{f9ac0d88\ldots{}8106e}, used under CC~BY~4.0. The extract in \texttt{paper/data/} adds the family's primary layer to each mechanic and counts tags per game.
+
+\head{Competing interests and position of the author.} The author took part in the early Ethereum community, designed \nAuthorW{} of the \nGames{} games studied, and co-wrote a game paper with Peter Suber, whose work supplies part of the framework. In August 2023 the author filed a civil action in California against Consensys, Joseph Lubin, Aaron Davis and Dan Finlay concerning the origins of MetaMask \citep{coindesk2023suit,wired2023suit}. Counsel for the defendants have stated that the court dismissed the action with prejudice in 2025 \citep{nagy2025}. This paper takes no position on that dispute and makes no claim about the origins of MetaMask. Entries for those three people are limited to public credits and their own or their organizations' statements, and no inference is drawn about them.
+
+\head{Use of AI.} The corpus was assembled, the sources were read, the rule sets were coded, the analysis was written and this text was drafted by an AI coding agent working in the author's repository at his direction in December 2026. The author supplied the list of people, the rules of \game{Zeus Conquers the Universe}, corrections, and the question. Quotations were checked against the pages cited or, where a reference says so, against a republished text. Under the submission policy of alphaXiv a paper that is mostly AI-generated belongs on its AI track \citep{alphaxiv2026}.
+
+\head{Images.} Figure~\ref{fig:frames} shows frames rendered from the two games' published source for the purpose of comment.
+
+{\small\setlength{\bibsep}{2.5pt}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}}
+
+\end{document}
