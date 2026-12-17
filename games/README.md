@@ -34,9 +34,9 @@ Vitalik Buterin, 2011. Rebellion, the approach to Moblia, opened from [vbuterin/
 
 ![Slasha, Rebellion, paused at deployment: zombies along the left edge, the player's line inside a walled green field](snapshots/slasha-rebellion.jpg)
 
-The same level, running. Space was pressed and the zombies walk in on their own. About three and a half seconds, looped.
+The same level, running. Space was pressed and nothing else. The first zombie line reaches the formation, a second wave comes in from the right, and by the last frame the counters read 15 friendly and 41 enemy losses. About 25 seconds of play, shown in 10 and looped.
 
-![Slasha, Rebellion, playing: the zombie line walks in toward the walled formation](snapshots/slasha-rebellion.gif)
+![Slasha, Rebellion, playing: zombies close on the walled formation, a second wave arrives from the right, and both sides lose units](snapshots/slasha-rebellion.gif)
 
 ## Milton Keynes
 
@@ -73,6 +73,10 @@ Cyrus Adkisson, 2015. The [explore view](https://www.etheria.world/explore.html)
 Joris Bontje, 2014–2015. The paytable, served from [jorisbontje/sleth](https://github.com/jorisbontje/sleth) `frontend/paytable.html`. One, three, or five lines, and the payouts that match the contract. The slot face itself waits on a contract address before the reels fill, so this frame is the rules of the machine.
 
 ![Sleth paytable: one, three, and five paylines, and the payouts for downs, ups, bacon, aliens, cakedays, orangereds, and narwhals](snapshots/sleth-paytable.jpg)
+
+One spin of the reels, from `frontend/slots.html` in the same repo. That page is the machine without the chain: the same three reels and the same paytable, played for karma, with the stop number drawn in the browser where the contract reads a block hash. Five lines were bet. Line 5, the rising diagonal, stopped on three downs that are not the same symbol, which pays 2.
+
+![Sleth reels spinning and stopping: five lines bet, karma falls from 100 to 95, line 5 pays 2](snapshots/sleth-spin.gif)
 
 ## SharkTime
 

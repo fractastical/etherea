@@ -18,9 +18,13 @@ This repo also has other miscellanea roughly inspired by ethereum or related con
 
 Notably for facilitating philosophical inquiry or other forms of emotional depth, including advanced communication skills, and AI.
 
-![Slasha, Vitalik Buterin's 2011 strategy game, running: the zombie line walks in on the player's walled formation](games/snapshots/slasha-rebellion.gif)
+![Slasha, Vitalik Buterin's 2011 strategy game, running: zombies close on the player's walled formation and a second wave arrives](games/snapshots/slasha-rebellion.gif)
 
-*Slasha* (Vitalik Buterin, 2011), the Rebellion campaign, running from his source. More frames in [games/](games/README.md).
+*Slasha* (Vitalik Buterin, 2011), the Rebellion campaign, running from his source. The units fight on their own.
+
+![Sleth, Joris Bontje's Ethereum slot machine: the reels spin, stop, and line 5 pays 2](games/snapshots/sleth-spin.gif)
+
+*Sleth* (Joris Bontje, 2015), one spin of the reels from the repo's offline page. More frames in [games/](games/README.md).
 
 Game of MetaLife (https://www.ted.com/talks/joel_dietz_building_a_game_in_web3?language=en)
 
