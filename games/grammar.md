@@ -8,6 +8,8 @@ A tag is used only when the state and the update in [rules.md](rules.md) are the
 
 Games with no procedure in [rules.md](rules.md) are not tagged.
 
+The [paper](../paper/paper.pdf) built on these tags counts layers differently. It gives every mechanic the primary layer of its family, for these games and for the catalog's own, so four mechanics sit in another layer there than in the tables below.
+
 ## Slasha
 
 Real-time, paused at the start. The player orders destinations. The units choose their targets and fight.

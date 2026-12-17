@@ -44,6 +44,8 @@ The games, the ones in this repo and the early Ethereum circle, with snapshots: 
 
 The same list as a catalog, the repos, and what those rules have in common: [early_ethereum_people_games.md](early_ethereum_people_games.md)
 
+The paper that compares those rule sets, *Rules That Finish Themselves: The Games of Early Ethereum Contributors and the Missing Rule of Change*: [paper/paper.pdf](paper/paper.pdf). Draft. Its data and build are in [paper/](paper/README.md).
+
 
 # Whitepapers  
 
