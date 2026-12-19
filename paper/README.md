@@ -58,5 +58,5 @@ To disagree with a cell, change it and run `make`. The paper rebuilds with the n
 Three things in the PDF need the author's eye.
 
 1. **Competing interests.** The statement at the end describes the 2023 action over MetaMask's origins from press reports and from a statement by the defendants' counsel. Correct it if the status has changed.
-2. **Use of AI.** The paper says it was assembled, coded and drafted by an AI coding agent at the author's direction. [alphaXiv's submission policy](https://www.alphaxiv.org/docs/submission-policy) puts mostly AI-generated papers on its AI track. The human-written track would need the text rewritten by the author.
+2. **Use of AI.** The paper says it was assembled, coded and drafted by an AI coding agent at the author's direction. It is prepared for the AI track of alphaXiv, which is where [the submission policy](https://www.alphaxiv.org/docs/submission-policy) puts mostly AI-generated papers. Check that the statement describes your part correctly.
 3. **Zeus Conquers the Universe.** The year it was played is not recorded here, and the paper says so. Add it if known.
