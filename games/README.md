@@ -4,7 +4,7 @@ Frames from the games in the [catalog](../early_ethereum_people_games.md), and f
 
 ## In this repository
 
-Joel Dietz. Four of these have a procedure in a file here. *Zeus Conquers the Universe* is a nomic card game used in the early Ethereum community. The procedure is in [rules.md](rules.md). *Game of MetaLife*, *Infinite Asteroids*, and *Return of the Golem* are names in the [README](../README.md) and have no rules file here.
+Joel Dietz. Four of these have a procedure in a file here. *Zeus Conquers the Universe* is a nomic card game used in the early Ethereum community. The procedure is in [rules.md](rules.md). *Game of MetaLife* and *Return of the Golem* are names in the [README](../README.md) and have no rules file here.
 
 ### Philosopher's Game
 
@@ -18,7 +18,15 @@ Sag Harbor, 2023. Invented words on a Scrabble board, scored 1 to 5 by the other
 
 ### Infinite Game of Life
 
-The twelve rules in [game_of_life.md](../game_of_life.md). You start with no memory, you move only forward, you name your own winning condition, and a death that has not met it resets you to the start. The playable site named in the README is [infinitegameof.life](http://infinitegameof.life/).
+The twelve rules in [game_of_life.md](../game_of_life.md). You start with no memory, you move only forward, you name your own winning condition, and a death that has not met it resets you to the start. The site of the same name is a different thing, a Conway's Game of Life with several dimensions and a score, now at [fractastical.github.io/infinitegameoflife](https://fractastical.github.io/infinitegameoflife/). Below it is running: a glider gun, a pulsar, two R-pentominoes and two gliders were placed, and the rest is the rule.
+
+![Infinite Game of Life: placed patterns evolve on a grid while the score climbs](snapshots/infinite-game-of-life.gif)
+
+### Infinite Asteroids
+
+The game running at [fractastical.github.io/infiniteasteroids](https://fractastical.github.io/infiniteasteroids/), on Easy. The ship turns, thrusts and fires until an asteroid ends the run. About ten seconds of play.
+
+![Infinite Asteroids: a ship fires on ringed asteroids until it is destroyed](snapshots/infinite-asteroids.gif)
 
 ### Zeus Conquers the Universe
 
@@ -68,6 +76,22 @@ Cyrus Adkisson, 2015. The [explore view](https://www.etheria.world/explore.html)
 
 ![Etheria: four versions of a hex island map, labeled v0.9, v1.0, v1.1, and v1.2, on a black field](snapshots/etheria.jpg)
 
+The same view with the builds loaded, zoomed in and dragged across v0.9. The structures on the tiles are what their owners built.
+
+![Etheria: the camera moves over a hexagonal island world with buildings on its tiles](snapshots/etheria-orbit.gif)
+
+## Raindrop
+
+Aaron Davis, 2026. Level 1 of the [playable page](https://kumavis.github.io/raindrop-game/). All trust goes to Brook, the round is ended ten times, and the level is won at 178 tokens against a goal of 175.
+
+![Raindrop: the player trusts Brook, ends ten rounds, and wins level 1](snapshots/raindrop-level1.gif)
+
+## Slime Mold Terrarium
+
+Aaron Davis, 2026. The [playable page](https://kumavis.github.io/smile-mold-game/). Food is placed by clicking the terrain, and the mold moves toward it.
+
+![Slime Mold Terrarium: a yellow slime mold spreads across voxel terrain toward placed food](snapshots/slime-mold-terrarium.gif)
+
 ## Sleth
 
 Joris Bontje, 2014–2015. The paytable, served from [jorisbontje/sleth](https://github.com/jorisbontje/sleth) `frontend/paytable.html`. One, three, or five lines, and the payouts that match the contract. The slot face itself waits on a contract address before the reels fill, so this frame is the rules of the machine.
@@ -86,4 +110,4 @@ Marek Kotewicz. The debug build, the picture on the [itch.io page](https://debri
 
 ## Still without a frame
 
-*ASTRA* rendered a black page. *Gurk III*'s writeup blocked the fetch. *Stratagems* stopped on the Etherplay splash. *Raindrop*, the slime mold, *Squarable*, and *Project Autobattler* need a local build or a store page that would not serve a picture. *Tug of War*, *CryptoKitties*, *Scinamic*, *Thrillville*, *Quest for Liberty*, and *Voyager* are in the catalog as credits and pages.
+*ASTRA* rendered a black page. *Gurk III*'s writeup blocked the fetch. *Stratagems* stopped on the Etherplay splash. *Squarable* and *Project Autobattler* sit on a store page that would not serve a picture. *Tug of War*, *CryptoKitties*, *Scinamic*, *Thrillville*, *Quest for Liberty*, and *Voyager* are in the catalog as credits and pages.

@@ -1,68 +1,59 @@
+# Etherea
 
-# Hire me
+Games by Joel Dietz, and games by the people who built early Ethereum.
 
-Author of 4x chrome extensions, 2+ successful games, multiple succesful enterprise SaaS products, VJing software and trading infra. 
+## Joel Dietz
 
-Languages = anything you can vibe code + Python, Ruby, Java, etc. 
+<table>
+<tr>
+<td width="60%" align="center"><a href="https://fractastical.github.io/infiniteasteroids/"><img src="games/snapshots/infinite-asteroids.gif" alt="Infinite Asteroids: a ship fires on ringed asteroids until it is destroyed"></a><br><b><a href="https://fractastical.github.io/infiniteasteroids/">Infinite Asteroids</a></b></td>
+<td width="40%" align="center"><a href="https://fractastical.github.io/infinitegameoflife/"><img src="games/snapshots/infinite-game-of-life.gif" alt="Infinite Game of Life: placed patterns evolve on a grid while the score climbs"></a><br><b><a href="https://fractastical.github.io/infinitegameoflife/">Infinite Game of Life</a></b></td>
+</tr>
+</table>
 
-Prefer to develop at reduced cost with some rev share. 
+- [Infinite Asteroids](https://fractastical.github.io/infiniteasteroids/)
+- [Infinite Game of Life](https://fractastical.github.io/infinitegameoflife/) · [the twelve rules](game_of_life.md)
+- [Game of MetaLife](https://www.ted.com/talks/joel_dietz_building_a_game_in_web3)
+- [Philosopher's Game](philosopher_game.md)
+- [Zeus Conquers the Universe](games/rules.md#zeus-conquers-the-universe)
+- [Fake Scrabble](fake_scrabble.md)
+- [Questions](10_questions.jarg)
+- Return of the Golem
 
-https://www.linkedin.com/in/joeldietz/
+## Early Ethereum
 
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://slasha.vitalik.eth.limo/"><img src="games/snapshots/slasha-rebellion.gif" alt="Slasha: zombies close on a walled formation and a second wave arrives"></a><br><b><a href="https://slasha.vitalik.eth.limo/">Slasha</a></b> · Vitalik Buterin, 2011</td>
+<td width="50%" align="center"><a href="https://www.etheria.world/explore.html"><img src="games/snapshots/etheria-orbit.gif" alt="Etheria: the camera moves over a hexagonal island world with buildings on its tiles"></a><br><b><a href="https://www.etheria.world/explore.html">Etheria</a></b> · Cyrus Adkisson, 2015</td>
+</tr>
+<tr>
+<td align="center"><a href="https://kumavis.github.io/raindrop-game/"><img src="games/snapshots/raindrop-level1.gif" alt="Raindrop: the player trusts Brook, ends ten rounds, and wins level 1"></a><br><b><a href="https://kumavis.github.io/raindrop-game/">Raindrop</a></b> · Aaron Davis, 2026</td>
+<td align="center"><a href="https://kumavis.github.io/smile-mold-game/"><img src="games/snapshots/slime-mold-terrarium.gif" alt="Slime Mold Terrarium: a yellow slime mold spreads across voxel terrain toward placed food"></a><br><b><a href="https://kumavis.github.io/smile-mold-game/">Slime Mold Terrarium</a></b> · Aaron Davis, 2026</td>
+</tr>
+<tr>
+<td colspan="2" align="center"><a href="http://jorisbontje.github.io/sleth/"><img src="games/snapshots/sleth-spin.gif" alt="Sleth: three reels spin and stop, and line 5 pays 2"></a><br><b><a href="http://jorisbontje.github.io/sleth/">Sleth</a></b> · Joris Bontje, 2015</td>
+</tr>
+</table>
 
+- [Slasha](https://slasha.vitalik.eth.limo/) · Vitalik Buterin, 2011
+- [Milton Keynes](https://www.gamepack.nl/gamepack/rev-keynes-E.html) · Gavin Wood, 2011
+- [ASTRA](https://jeff.lookingforteam.com/astra/) · Jeffrey Wilcke, 2026
+- [Strata Zero](https://stratazero.io) · Jeffrey Wilcke, 2026
+- [Laser Chess](https://blog.vandesande.design/laser-chess) · Alex Van de Sande, 2001
+- [The Wall Maze](https://blog.vandesande.design/the-wall-maze) · Alex Van de Sande, 2002
+- [SharkTime](https://debrismk.itch.io/sharktime) · Marek Kotewicz, 2025
+- [Squarable](https://debrismk.itch.io/squarable) · Marek Kotewicz
+- [Project Autobattler](https://debrismk.itch.io/project-autobattler) · Marek Kotewicz
+- [Evidyon](https://github.com/karlgluck/Evidyon) · Karl Gluck
+- [Sleth](http://jorisbontje.github.io/sleth/) · Joris Bontje, 2015
+- [Raindrop](https://kumavis.github.io/raindrop-game/) · Aaron Davis, 2026
+- [Slime Mold Terrarium](https://kumavis.github.io/smile-mold-game/) · Aaron Davis, 2026
+- [Scinamic](https://github.com/danfinlay/Scinamic) · Dan Finlay
+- [Etheria](https://www.etheria.world/) · Cyrus Adkisson, 2015
+- [Tug of War](https://etherplay.io/blog/our-first-unstoppable-game-tug-of-war/) · Ronan Sandford, 2017
+- [Stratagems](https://stratagems.world/) · Ronan Sandford, 2022
+- [Gurk III](https://apps.apple.com/us/app/gurk-iii-the-8-bit-rpg/id685128493) · Matt Hall and John Watkinson
+- [CryptoKitties](https://www.cryptokitties.co/) · Dieter Shirley, 2017
 
-This repo also has other miscellanea roughly inspired by ethereum or related concepts
----------------------
-
-#  Games 
-
-Notably for facilitating philosophical inquiry or other forms of emotional depth, including advanced communication skills, and AI.
-
-![Slasha, Vitalik Buterin's 2011 strategy game, running: zombies close on the player's walled formation and a second wave arrives](games/snapshots/slasha-rebellion.gif)
-
-*Slasha* (Vitalik Buterin, 2011), the Rebellion campaign, running from his source. The units fight on their own.
-
-![Sleth, Joris Bontje's Ethereum slot machine: the reels spin, stop, and line 5 pays 2](games/snapshots/sleth-spin.gif)
-
-*Sleth* (Joris Bontje, 2015), one spin of the reels from the repo's offline page. More frames in [games/](games/README.md).
-
-Game of MetaLife (https://www.ted.com/talks/joel_dietz_building_a_game_in_web3?language=en)
-
-Infinite Asteroids (http://crazygames.com/game/infinite-asteroids) 
-
-Philosopher's Game (AI training game) 
-
-Zeus Conquers the Universe (nomic card game used in the early eth community) 
-
-Infinite Game of Life (http://infinitegameof.life/)
-
-Return of the Golem (alchemy themed board game) 
-
-[Fake Scrabble](fake_scrabble.md)
-
-The games, the ones in this repo and the early Ethereum circle, with snapshots: [games/](games/README.md)
-
-The same list as a catalog, the repos, and what those rules have in common: [early_ethereum_people_games.md](early_ethereum_people_games.md)
-
-The paper that compares those rule sets, *Rules That Finish Themselves: The Games of Early Ethereum Contributors and the Missing Rule of Change*: [paper/paper.pdf](paper/paper.pdf). Draft. Its data and build are in [paper/](paper/README.md).
-
-
-# Whitepapers  
-
-The first whitepapers written after the ethereum whitepaper (i.e. on reputation). 
-
-https://github.com/fractastical/etherea/blob/master/green_ether.md
-
-and assisted with several whitepapers specific to governance primatives and real world assets 
-
-# Terms 
-
-[Neologisms](my_terms.md) 
-
-# Poems 
-
-Now have sveral published books of poems (https://www.amazon.com/stores/Joel-Dietz/author/B07ZB6BC6S?ref=dbs_a_mng_rwt_scns_share&isDramIntegrated=true&shoppingPortalEnabled=true&ccs_id=f0e41dec-77e2-4323-95f4-0d89ba3ae1f4) 
-
-# Transcripts
-
-[Transcripts of information](Vitalik_contract_info_sv_meetup_02-13-14.md) concerning smart contracts from Ethereum founders. 
+[Snapshots](games/README.md) · [Rule sets](games/rules.md) · [Catalog](early_ethereum_people_games.md) · [Paper](paper/paper.pdf)
