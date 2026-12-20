@@ -16,12 +16,6 @@ April 2023, with Peter Suber and Jake Brukhman. Players submit a book. The progr
 
 Sag Harbor, 2023. Invented words on a Scrabble board, scored 1 to 5 by the other players, with a second winner chosen by someone who did not play. The telling is in [fake_scrabble.md](../fake_scrabble.md).
 
-### Infinite Game of Life
-
-The twelve rules in [game_of_life.md](../game_of_life.md). You start with no memory, you move only forward, you name your own winning condition, and a death that has not met it resets you to the start. The site of the same name is a different thing, a Conway's Game of Life with several dimensions and a score, now at [fractastical.github.io/infinitegameoflife](https://fractastical.github.io/infinitegameoflife/). Below it is running: a glider gun, a pulsar, two R-pentominoes and two gliders were placed, and the rest is the rule.
-
-![Infinite Game of Life: placed patterns evolve on a grid while the score climbs](snapshots/infinite-game-of-life.gif)
-
 ### Infinite Asteroids
 
 The game running at [fractastical.github.io/infiniteasteroids](https://fractastical.github.io/infiniteasteroids/), on Easy. The ship turns, thrusts and fires until an asteroid ends the run. About ten seconds of play.
