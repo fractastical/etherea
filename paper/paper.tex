@@ -124,11 +124,11 @@ Each rule set is coded on nine variables. The first three are Hart's.
 
 \subsection{Fitting to the Grammar}
 
-A catalog mechanic is tagged on a game only when the state and the update in the game's rules are the ones that mechanic owns, and it is marked core when the game would be a different game without it. A rule that is not one of the \catMechanics{} is recorded as residue with its own state and update. Layers are counted by the primary layer that the Grammar assigns to the mechanic's family, for the corpus and the catalog alike.\footnote{The tag sheet in the repository, \texttt{games/grammar.md}, also gives a reading of the layer at which each rule works in its own game. That reading differs from the family's primary layer for four mechanics and is not used here.}
+A catalog mechanic is tagged on a game only when the state and the update in the game's rules are the ones that mechanic owns, and it is marked core when the game would be a different game without it. A rule that is not one of the \catMechanics{} is recorded as residue with its own state and update. Layers are counted by the primary layer that the Grammar assigns to the mechanic's family, for the corpus and the catalog alike.\footnote{The tag file in the repository, \texttt{games/grammar\_tags.csv}, also gives a reading of the layer at which each rule works in its own game. That reading differs from the family's primary layer for four mechanics and is not used here.}
 
 \subsection{Procedure and reproducibility}
 
-The coded cells are in \texttt{paper/data/}. One script, \texttt{analysis.py}, reads them and writes every count, table and figure in this paper. The corpus was assembled, read and coded in one pass by an AI coding agent directed by the author, and then checked by the author. There was no second coder and no measure of agreement. Section~\ref{sec:limits} returns to what that costs.
+The coded cells are in \texttt{paper/data/}, and the Grammar tags and untagged rules are in \texttt{games/grammar\_tags.csv} and \texttt{games/grammar\_untagged.csv}. One script, \texttt{analysis.py}, reads them and writes every count, table and figure in this paper. The corpus was assembled, read and coded in one pass by an AI coding agent directed by the author, and then checked by the author. There was no second coder and no measure of agreement. Section~\ref{sec:limits} returns to what that costs.
 
 \section{Results}\label{sec:results}
 

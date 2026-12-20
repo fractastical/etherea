@@ -21,8 +21,8 @@ That runs `analysis.py`, which reads `data/` and writes every number, table and 
 | `paper.tex`, `refs.bib` | The text and the references. Counts of the corpus, the catalog and the people are macros from `generated/numbers.tex`, not typed by hand. |
 | `analysis.py` | Counts, tables, figures, and the enumeration of Sleth's pay table. |
 | `data/games.csv` | One row per rule set, with the coded variables. |
-| `data/tags.csv` | Grammar of Simulation mechanics tagged on each game, core or supporting. |
-| `data/residue.csv` | Rules that are not among the catalog's 199 mechanics, with their state and update. |
+| `../games/grammar_tags.csv` | Grammar of Simulation mechanics tagged on each game, core or supporting. |
+| `../games/grammar_untagged.csv` | Rules that are not among the catalog's 199 mechanics. The paper counts the rows marked `counted_in_paper`. |
 | `data/people.csv` | The 20 people, their game credit, and their most recent public position with its source. |
 | `data/simgrammar_*.csv`, `data/simgrammar_meta.json` | An extract of the Grammar of Simulation catalog. |
 | `generated/` | Written by `analysis.py`. Do not edit. |

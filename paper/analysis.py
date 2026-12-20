@@ -55,8 +55,14 @@ def tex(s):
 
 
 games = read("games.csv")
-tags = read("tags.csv")
-residue = read("residue.csv")
+def read_games(name):
+    with open(HERE.parent / "games" / name, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+# The Grammar tags and the untagged rules live with the rule sets, in ../games/.
+tags = read_games("grammar_tags.csv")
+residue = [r for r in read_games("grammar_untagged.csv") if r["counted_in_paper"] == "yes"]
 people = read("people.csv")
 mech = {m["id"]: m for m in read("simgrammar_mechanics.csv")}
 cat_counts = [int(r["mechanics"]) for r in read("simgrammar_game_counts.csv")]

@@ -1,0 +1,18 @@
+game_id,game,catalog_fit,tags,untagged_rules,note
+slasha,Slasha,tagged,4,1,"Real-time, paused at the start. The player orders destinations. The units choose their targets and fight."
+milton-keynes,Milton Keynes,tagged,4,1,"A round has an income payment, two deed auctions, a permit auction, and a build. Read from a 2012 review of the rulebook."
+laser-chess,Laser Chess,tagged,1,1,"Boundary case: a two-player table, not a simulation in the catalog's sense. Turn structure is the only catalog mechanic that fits."
+wall-maze,The Wall Maze,tagged,1,1,"No score is stated, so no goal mechanic is tagged."
+sleth,Sleth,none fit,0,3,"Boundary case: a slot machine whose spin is a later block hash. Turn structure does not fit, because there is no shared phase in which a world then resolves. Real-time clock does not fit, because the 255-block window is chain time."
+etheria,Etheria,none fit,0,1,"The homepage states ownership, transfer, and building. The contract's calls were not read, so Building placement is not tagged: the footprint test, the cost, and the refund are not known."
+tug-of-war,Tug of War,tagged,1,1,Boundary case: a two-player wager. The article that states the rules says it is outdated.
+stratagems,Stratagems,tagged,2,1,"Persistent shared world is not tagged: that mechanic owns a server that advances the world continuously, and Stratagems advances once an epoch."
+sharktime,SharkTime,none fit,0,1,Read from the source code.
+astra,ASTRA,tagged,5,2,"History generation and procedural terrain are tagged from the README. docs/design/mechanics.md was not read, so regeneration, action costs, and the skill tree are not tagged."
+raindrop,Raindrop,none fit,0,1,The issuance rule is the whole game and is not in the catalog.
+strata-zero,Strata Zero,tagged,4,2,"Read from the web manual, not the combat table in the running game. HELIX is a command line on the terminals; Player programming is not tagged, because no instruction budget or tick interpreter is stated."
+zeus,Zeus Conquers the Universe,tagged,2,2,A nomic card game. The cards are blank index cards the players write.
+philosophers-game,Philosopher's Game,tagged,2,0,"The kept tables are the result. A later example in the same PDF scores a book differently from its table, which is the failure mode of generative content, not a second mechanic."
+infinite-game-of-life,Infinite Game of Life,tagged,1,3,The twelve rules in game_of_life.md.
+questions,Questions,none fit,0,1,Boundary case: no catalog mechanic is tagged.
+fake-scrabble,Fake Scrabble,none fit,0,1,Boundary case: no catalog mechanic is tagged.
