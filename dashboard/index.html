@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audience of early Ethereum games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">Figures dated <span id="asof"></span></p>
+    <h1>Audience of early Ethereum games</h1>
+    <p class="lede">A download, a rating, a view, an address, and a player are different units. Each chart keeps one unit. A blank in the table means no figure was verified.</p>
+  </header>
+
+  <section class="counts" id="counts" aria-label="Coverage"></section>
+
+  <section>
+    <h2>Verified counts, by unit</h2>
+    <p class="note">Bars within one panel share a unit. Panels are not drawn on one scale, because 4 million copies and 16 ratings are not the same measure. Stars are bookmarks of a repository.</p>
+    <div id="units" class="units"></div>
+  </section>
+
+  <section>
+    <h2>NFT transactions in 2018</h2>
+    <p class="note">The only breakout figures that share a common basis. Source: NonFungible 2018 yearly report, except where the row names another source. CryptoKitties is the catalog game in this count.</p>
+    <div id="tx" class="chart"></div>
+  </section>
+
+  <section>
+    <h2>Dark Forest rounds</h2>
+    <p class="note">Participants reported by the team for each round. Rounds overlap. The October 2022 figure is the creators' cumulative count, not a sum of the rounds.</p>
+    <div id="rounds" class="chart"></div>
+  </section>
+
+  <section>
+    <h2>Why play-to-earn players said they played</h2>
+    <p class="note">Share of 3,863 respondents in a February 2023 report. A person could choose more than one reason.</p>
+    <div id="motives" class="chart"></div>
+  </section>
+
+  <section>
+    <h2>What resale was doing</h2>
+    <p class="note">Thirteen cases. The three casino apps count as one. CryptoPunks is included as a digital-art comparison.</p>
+    <div id="resale" class="resale"></div>
+  </section>
+
+  <section>
+    <h2>Every game in the workbook</h2>
+    <div class="filters">
+      <label>Show
+        <select id="filter">
+          <option value="all">all games</option>
+          <option value="counted">games with a verified count</option>
+          <option value="blank">games with no verified count</option>
+        </select>
+      </label>
+      <label>Find
+        <input id="find" type="search" placeholder="game or person">
+      </label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Game</th>
+            <th>Contributor</th>
+            <th>Count</th>
+            <th>Unit</th>
+            <th>What the figure covers</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Source: <code>games/audience/Early_Ethereum_Games.xlsx</code>. The catalog is <code>early_ethereum_people_games.md</code>.</p>
+  </footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

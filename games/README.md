@@ -100,10 +100,38 @@ One spin of the reels, from `frontend/slots.html` in the same repo. That page is
 
 ## SharkTime
 
-Marek Kotewicz. The debug build, the picture on the [itch.io page](https://debrismk.itch.io/sharktime). Sharks swim to the nearest ball. You place the balls.
+Marek Kotewicz. The web build on the [itch.io page](https://debrismk.itch.io/sharktime), after Start. Three sharks swim toward the beach balls. The page says this web version drops the shaders.
 
-![SharkTime debug build: three blue sharks and beach balls on a pale blue field, score 150, time 2:43](snapshots/sharktime.jpg)
+![SharkTime running: three sharks and beach balls on a blue field](snapshots/sharktime.gif)
+
+## Squarable
+
+Marek Kotewicz, 2024. The web build on the [itch.io page](https://debrismk.itch.io/squarable), after Space. The board asks for a square. The score is still 0.
+
+![Squarable: the board, score 0, and the prompt to place a square](snapshots/squarable.gif)
+
+## ASTRA
+
+Jeffrey Wilcke, 2026. The Linux terminal build, v0.6.0, run here. A new character skipped the tutorial and is standing in the docking bay of The Heavens Above. The blue mark is the character.
+
+![ASTRA: the docking bay of The Heavens Above, the character on the left of the bay](snapshots/astra.gif)
+
+## Dark Forest
+
+Brian Gu and Alan Luo, 2020. The lobby page at [zkga.me](https://zkga.me/). The art is Round 5, The Junk Wars. A wallet was not connected, so this is the lobby and not a round.
+
+![Dark Forest lobby: the Round 5 art, The Junk Wars, and Create Lobby](snapshots/dark-forest.jpg)
+
+## CryptoKitties, Conquest.eth, and Stratagems
+
+These three frames are the public pages, not a played round. CryptoKitties asks for a wallet before a cat can be bred. Conquest.eth's page is the launch art. The Stratagems play-test says it has been discontinued, so the frame is the guide page.
+
+![CryptoKitties: the public page and five cats](snapshots/cryptokitties.jpg)
+
+![Conquest.eth: the public page and two commanders](snapshots/conquest.jpg)
+
+![Stratagems: the guide page and a pixel island](snapshots/stratagems.jpg)
 
 ## Still without a frame
 
-*ASTRA* rendered a black page. *Gurk III*'s writeup blocked the fetch. *Stratagems* stopped on the Etherplay splash. *Squarable* and *Project Autobattler* sit on a store page that would not serve a picture. *Tug of War*, *CryptoKitties*, *Scinamic*, *Thrillville*, *Quest for Liberty*, *Voyager*, *Ethernal*, *Conquest.eth*, and *Dark Forest* are in the catalog as credits and pages. Audience counts are in [audience/](audience/README.md).
+*Gurk III*'s writeup blocked the fetch. *Project Autobattler* sits on a store page that would not serve a picture. *Tug of War*, *Scinamic*, *Thrillville*, *Quest for Liberty*, *Voyager*, and *Ethernal* are in the catalog as credits and pages. Audience counts are in [audience/](audience/README.md). The charts are the [dashboard](../dashboard/README.md).
