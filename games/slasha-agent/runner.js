@@ -1,10 +1,60 @@
 // Shared code for play.js and campaign.js: open a level, install the agent,
 // and run the game until it is won or lost.
 const fs = require("fs");
+const http = require("http");
 const path = require("path");
 const puppeteer = require("puppeteer-core");
 
 const CHROME = process.env.CHROME || "/usr/local/bin/google-chrome";
+const TYPES = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".gif": "image/gif",
+  ".svg": "image/svg+xml",
+};
+
+// The Slasha source already on disk. SLASHA_DIR overrides the search.
+function findSlashaDir(explicit) {
+  const candidates = [explicit, process.env.SLASHA_DIR, "/tmp/slasha"].filter(Boolean);
+  for (const dir of candidates) {
+    const root = path.resolve(dir);
+    if (fs.existsSync(path.join(root, "javascript", "main.js"))) return root;
+  }
+  throw new Error("Slasha folder not found. Set SLASHA_DIR to the folder that contains javascript/main.js.");
+}
+
+// Serve that folder on this machine and return the base URL.
+function serveSlasha(dir) {
+  const root = findSlashaDir(dir);
+  const server = http.createServer((req, res) => {
+    const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+    const file = path.normalize(path.join(root, urlPath));
+    if (!file.startsWith(root)) {
+      res.writeHead(403);
+      res.end();
+      return;
+    }
+    fs.readFile(file, (err, data) => {
+      if (err) {
+        res.writeHead(404);
+        res.end();
+        return;
+      }
+      res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
+      res.end(data);
+    });
+  });
+  return new Promise((resolve, reject) => {
+    server.listen(0, "127.0.0.1", () => {
+      const { port } = server.address();
+      resolve({ root, base: `http://127.0.0.1:${port}`, close: () => server.close() });
+    });
+    server.on("error", reject);
+  });
+}
 
 async function launch() {
   return puppeteer.launch({
@@ -75,4 +125,4 @@ async function playLevel(browser, url, { maxSeconds = 240, quiet = false, shot =
   return { ...end, seconds: Math.round((Date.now() - t0) / 1000) };
 }
 
-module.exports = { launch, playLevel };
+module.exports = { launch, playLevel, findSlashaDir, serveSlasha };

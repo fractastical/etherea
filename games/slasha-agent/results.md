@@ -1,6 +1,6 @@
 # Results
 
-Run on 21 December 2026 against the Slasha source from [vbuterin/slasha](https://github.com/vbuterin/slasha), served locally. Each level was tried with three ways of playing, up to two times: hold the line, hand the units to the game's combat control, then charge the marked enemy. A level counts as won if any try won it. The policy named on a win is the one that won. A loss means none of the tries won. The loss counts on a lost level are from the hold try.
+Run on 21 December 2026 against the Slasha folder already on disk. Each level was tried with three ways of playing, up to two times: hold the line, hand the units to the game's combat control, then charge the marked enemy. A level counts as won if any try won it. The policy named on a win is the one that won. A loss means none of the tries won. The loss counts on a lost level are from the hold try.
 
 Won 19 of 44.
 

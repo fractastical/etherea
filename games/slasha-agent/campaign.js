@@ -1,21 +1,23 @@
 // Play every level of one or more campaigns and print a table of results.
-//   node campaign.js <base url> [campaign ...] [--tries N]
+//   node campaign.js [slasha folder] [campaign ...] [--tries N]
 // Example:
-//   node campaign.js http://127.0.0.1:8765 tutorial rebellion
-// A level counts as won if any try wins it. Levels with no units are skipped.
-const { launch, playLevel } = require("./runner");
+//   node campaign.js tutorial rebellion
+// A level counts as won if any try wins it.
+const { launch, playLevel, serveSlasha } = require("./runner");
 
 const LEVELS = { tutorial: 10, rebellion: 16, nightfall: 7, foundation: 11 };
 
 (async () => {
   const args = process.argv.slice(2);
-  const base = (args.find((a) => a.startsWith("http")) || "http://127.0.0.1:8765").replace(/\/$/, "");
   const ti = args.indexOf("--tries");
   const tries = ti >= 0 ? Number(args[ti + 1]) : 1;
   const policies = ["hold", "ai", "charge"];
   const campaigns = args.filter((a) => LEVELS[a]);
   if (!campaigns.length) campaigns.push("tutorial");
+  const dirArg = args.find((a, i) => !a.startsWith("--") && !LEVELS[a] && args[i - 1] !== "--tries");
 
+  const site = await serveSlasha(dirArg);
+  const base = site.base;
   const browser = await launch();
   const rows = [];
   for (const c of campaigns) {
@@ -37,6 +39,7 @@ const LEVELS = { tutorial: 10, rebellion: 16, nightfall: 7, foundation: 11 };
     }
   }
   await browser.close();
+  site.close();
   const won = rows.filter((r) => r.phase === "won").length;
   console.log(`won ${won} of ${rows.length}`);
 })().catch((e) => {

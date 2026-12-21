@@ -17,19 +17,12 @@ The agent runs inside the game page. It reads the unit list, the terrain, and th
 
 ## Run
 
-Serve the Slasha source, for example:
-
-```
-git clone https://github.com/vbuterin/slasha
-cd slasha && python3 -m http.server 8765
-```
-
-Then, in this folder:
+The agent reads the Slasha folder already on disk. It looks at `SLASHA_DIR`, then at `/tmp/slasha`. Pass the folder as the first argument if it lives somewhere else.
 
 ```
 npm install
-node play.js http://127.0.0.1:8765/levels/tutorial/0.html
-node campaign.js http://127.0.0.1:8765 tutorial rebellion nightfall foundation
+node play.js tutorial/0
+node campaign.js tutorial rebellion nightfall foundation
 ```
 
 `play.js` prints the result of one level and exits with 0 on a win. `--shot out.png` saves a picture of the final screen. `--policy hold` plays only one way. `campaign.js` plays every level of the named campaigns and prints how many it won. `--tries N` repeats the three ways up to N times.
