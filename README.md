@@ -35,6 +35,9 @@
 - [Etheria](https://www.etheria.world/) · Cyrus Adkisson, 2015
 - [Tug of War](https://etherplay.io/blog/our-first-unstoppable-game-tug-of-war/) · Ronan Sandford, 2017
 - [CryptoKitties](https://www.cryptokitties.co/) · Dieter Shirley, 2017
+- [Ethernal](https://etherplay.io/press/) · Ronan Sandford, 2019
+- [Dark Forest](https://blog.zkga.me/) · Brian Gu and Alan Luo, 2020
+- [Conquest.eth](https://conquest.game/) · Ronan Sandford, 2021
 - [Game of MetaLife](https://www.ted.com/talks/joel_dietz_building_a_game_in_web3) · Joel Dietz, 2022
 - [Stratagems](https://stratagems.world/) · Ronan Sandford, 2022
 - [Philosopher's Game](philosopher_game.md) · Joel Dietz, Peter Suber and Jake Brukhman, 2023
@@ -54,4 +57,4 @@
 - [Scinamic](https://github.com/danfinlay/Scinamic) · Dan Finlay
 - Return of the Golem · Joel Dietz
 
-[Rule sets](games/rules.md) · [Grammar tags](games/grammar.md) · [Snapshots](games/README.md) · [Catalog](early_ethereum_people_games.md) · [Paper](paper/paper.pdf)
+[Rule sets](games/rules.md) · [Grammar tags](games/grammar.md) · [Snapshots](games/README.md) · [Catalog](early_ethereum_people_games.md) · [Audience](games/audience/README.md) · [Paper](paper/paper.pdf)

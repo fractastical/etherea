@@ -106,4 +106,4 @@ Marek Kotewicz. The debug build, the picture on the [itch.io page](https://debri
 
 ## Still without a frame
 
-*ASTRA* rendered a black page. *Gurk III*'s writeup blocked the fetch. *Stratagems* stopped on the Etherplay splash. *Squarable* and *Project Autobattler* sit on a store page that would not serve a picture. *Tug of War*, *CryptoKitties*, *Scinamic*, *Thrillville*, *Quest for Liberty*, and *Voyager* are in the catalog as credits and pages.
+*ASTRA* rendered a black page. *Gurk III*'s writeup blocked the fetch. *Stratagems* stopped on the Etherplay splash. *Squarable* and *Project Autobattler* sit on a store page that would not serve a picture. *Tug of War*, *CryptoKitties*, *Scinamic*, *Thrillville*, *Quest for Liberty*, *Voyager*, *Ethernal*, *Conquest.eth*, and *Dark Forest* are in the catalog as credits and pages. Audience counts are in [audience/](audience/README.md).
