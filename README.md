@@ -4,6 +4,8 @@
 
 [Audience dashboard](dashboard/README.md) · figures dated 21 December 2026
 
+[Founders paper (PDF)](paper/founders.pdf) · [Contributor paper (PDF)](paper/paper.pdf)
+
 <table>
 <tr>
 <td width="50%" align="center"><a href="https://blog.vandesande.design/laser-chess"><img src="games/snapshots/laser-chess.jpg" alt="Laser Chess: mirror pieces on a lit grid, a red beam crossing the board"></a><br><b><a href="https://blog.vandesande.design/laser-chess">Laser Chess</a></b> · Alex Van de Sande, 2001</td>
