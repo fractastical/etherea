@@ -1,0 +1,14 @@
+{
+  "name": "slasha-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An agent that plays Vitalik Buterin's Slasha in a headless browser.",
+  "main": "play.js",
+  "scripts": {
+    "play": "node play.js",
+    "campaign": "node campaign.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}

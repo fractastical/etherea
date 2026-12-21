@@ -40,6 +40,8 @@ The same level, running. Space was pressed and nothing else. The first zombie li
 
 ![Slasha, Rebellion, playing: zombies close on the walled formation, a second wave arrives from the right, and both sides lose units](snapshots/slasha-rebellion.gif)
 
+An agent that plays the four campaigns in a headless browser is in [slasha-agent](slasha-agent/README.md). Its results are in [slasha-agent/results.md](slasha-agent/results.md).
+
 ## Milton Keynes
 
 Gavin Wood, 2011. The board in play, from Richard van Vugt's [Gamepack review](https://www.gamepack.nl/gamepack/rev-keynes-E.html). Deeds, walls, and the income track.
