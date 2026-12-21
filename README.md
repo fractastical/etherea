@@ -73,4 +73,4 @@
 - [Scinamic](https://github.com/danfinlay/Scinamic) · Dan Finlay
 - Return of the Golem · Joel Dietz
 
-[Rule sets](games/rules.md) · [Grammar tags](games/grammar.md) · [Snapshots](games/README.md) · [Catalog](early_ethereum_people_games.md) · [Audience](games/audience/README.md) · [Dashboard](dashboard/README.md) · [Paper](paper/paper.pdf)
+[Rule sets](games/rules.md) · [Grammar tags](games/grammar.md) · [Snapshots](games/README.md) · [Catalog](early_ethereum_people_games.md) · [Audience](games/audience/README.md) · [Dashboard](dashboard/README.md) · [Paper](paper/paper.pdf) · [Founders](paper/founders.pdf)

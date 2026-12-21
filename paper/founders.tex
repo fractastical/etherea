@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\game}[1]{\textit{#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\newcommand{\head}[1]{\textbf{#1}\enspace}
+\frenchspacing
+
+\title{\textbf{Rules That Decide:\\ How Three Ethereum Founders Wrote Formal Systems\\ in Their Games}}
+\author{Joel Dietz\thanks{Sources and the procedures cited here are in \url{https://github.com/fractastical/etherea}. The companion paper in that repository, \emph{Rules That Finish Themselves}, codes a wider set of games by early Ethereum contributors. This paper is limited to the eight co-founders named by ethereum.org. Draft of 21 December 2026.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Ethereum was built as a formal system: a published procedure that takes a state and a transaction and returns the next state. Three of its eight co-founders also designed games whose rules can be read. This paper treats those games as evidence of how each of them approached rules. \game{Slasha}, by Vitalik Buterin, takes a destination from the player and computes combat from the board, with no die in the published source. \game{Milton Keynes}, by Gavin Wood, takes sealed bids and decides income by counting blocks on the board; the procedure is known here from a 2012 review, because the rulebook was not in hand. \game{ASTRA}, by Jeffrey Wilcke, waits for the player's move and then decides combat by stated dice rolls. His second game, \game{Strata Zero}, publishes a clock and a switch from real time to turns, and its web manual does not publish the combat numbers. The three designs do not share one style. They share a narrower demand: once a player has acted, a procedure written in advance decides the contested result, and no person is asked to judge it. None of the three games states a rule by which its players may change the rules. That silence is ordinary in games. It became a problem for Ethereum in 2016, when a change to the protocol had to be made without a rule of change already written into the system. The paper then records, from their own later statements and from the systems they founded, three different answers to that later problem. The other five co-founders left no readable game procedure, and the paper draws no conclusion about them from that absence.
+\end{abstract}
+
+\section{Introduction}
+
+A rule, in the sense used here, is a statement that settles a contested result without a further judgment. A game is a small place to watch someone write such statements. The board, the source code, or the rulebook says what a player may do. Something then decides what happened: a count, a program, a die read against a printed table, or a person. The same distinction appears in the texts these founders wrote about Ethereum. Buterin's white paper offers a chain on which anyone may write ``their own arbitrary rules for ownership, transaction formats and state transition functions'' \citep{buterin2014whitepaper}. Wood's yellow paper defines the chain as a state transition, $\sigma_{t+1} \equiv \Upsilon(\sigma_t, T)$, and describes the interpreter that applies it as ``disinterested'' \citep{woodyellow2025}. Wilcke wrote the first Go client of that protocol and later returned to games \citep{ethereumorgfounders,wilcke2026}.
+
+The question is what their games show about that approach. The answer has to be narrower than a claim about a shared temperament. ethereum.org names eight co-founders \citep{ethereumorgfounders}. Three of them have a public credit for designing a game whose procedure can be read: Buterin, Wood, and Wilcke. The games were made at different times, in different media, and for different purposes. \game{Slasha} is a real-time strategy game dated 2011, published as source in 2023 \citep{slasha,coinedition2023}. \game{Milton Keynes} is a board game of 2011, reviewed in 2012 \citep{vanvugt2012,woodbio}. \game{ASTRA} and \game{Strata Zero} are roguelikes Wilcke was releasing in 2026, after he had left Ethereum and founded a studio \citep{wilcke2026,astrareadme,stratazero}. A game made after Ethereum cannot be treated as a cause of Ethereum. A game made before it can be treated as an earlier exercise in the same kind of writing, and only with the limits stated in Section~\ref{sec:limits}.
+
+The paper proceeds by reading each procedure, then comparing them, then setting the comparison beside the formal systems the same people later specified or operated. The reading is of the authoritative text that could be obtained: source code for \game{Slasha} and \game{ASTRA}, a design document for \game{ASTRA}'s numbers, a web manual for \game{Strata Zero}, and a review for \game{Milton Keynes}. Where a text is silent, the paper says so.
+
+\section{What a formal system is, for this reading}
+\label{sec:formal}
+
+A formal system, in the restricted sense used here, has four parts. There is a set of states. There is a set of legal moves. There is a procedure that, given a state and a move, returns the next state. And there is a published text that says which procedure is the procedure. The fourth part is what H.~L.~A.\ Hart called a rule of recognition: the test by which a rule is known to belong to the system \citep{hart1961}. The third part is close to what he called adjudication, with one difference that matters for games. Hart's adjudicator decides whether a rule has been broken. In the games read here, the procedure decides the result of a legal move, and an illegal move is simply unavailable or has no effect.
+
+Hart's third secondary rule is a rule of change: a statement of who may introduce or remove a primary rule, and how. A game can be fully playable without one. The players accept the printed rules for the length of a match, and the match ends. A protocol that holds other people's assets is in a different position. Its rules continue after any one person's interest in them has ended, and a defect in those rules is a defect in a continuing system. The games are evidence about the first kind of system. They are not, by themselves, evidence about the second. The relation between the two is argued in Section~\ref{sec:protocols}, and it is an argument from resemblance, not from biography.
+
+Two further distinctions keep the comparison honest.
+
+The first is between a closed procedure and a procedure without chance. A die is compatible with a formal system. The rule can say: roll, compare the roll with a threshold, and apply the printed result. What the rule must not do is leave the comparison to a person's sense of the situation. \game{Slasha} and \game{Milton Keynes} close the contested step without a die. \game{ASTRA} closes it with dice whose thresholds are written down. Both are formal. They are formal in different ways.
+
+The second is between direct and indirect control. Control is direct when the player names the contested act: attack this target, move this piece onto that square. Control is indirect when the player sets a condition and the rule produces the contested result. Ordering a destination, and letting the program choose the shot, is indirect. Holding a sealed bid, and letting the comparison of bids assign the permit, is indirect. Stepping onto a square and then rolling to hit is direct at the moment of the attack, even if the world waits until the player acts.
+
+\section{Who left a readable game}
+\label{sec:who}
+
+Table~\ref{tab:founders} records the eight co-founders and the game credit that could be tied to a readable procedure. A credit counts only when a public source names the person as designer or as the author of the rules. Engineering on someone else's game is a different fact, and none of the eight has such a credit in the catalog this paper draws on.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+Co-founder & Game credit & What can be read \\
+\midrule
+Vitalik Buterin & \game{Slasha}, design & Source and tutorial. Combat and the win condition are in the program. \\
+Gavin Wood & \game{Milton Keynes}, design and co-publication & A 2012 review that reports the rules. The rulebook was not in hand. \\
+Jeffrey Wilcke & \game{ASTRA} and \game{Strata Zero}, design & A repository, a mechanics document, and a web manual. The \game{Strata Zero} combat numbers are not in that manual. \\
+Joseph Lubin & None found & No procedure. \\
+Charles Hoskinson & Backing of a studio & No procedure of his own design. \\
+Anthony Di Iorio & Announced, no release found & No procedure. \\
+Mihai Alisie & None found & No procedure. \\
+Amir Chetrit & None found & No procedure. \\
+\bottomrule
+\end{tabularx}
+\caption{The eight co-founders named by ethereum.org, and the game evidence used in this paper. ``None found'' means the catalog search found no public design credit. It is not a finding that the person never made a game.}
+\label{tab:founders}
+\end{table}
+
+The five rows without a readable procedure stay empty on purpose. Hoskinson's later objection to the 2016 fork is part of the public record of Ethereum, and it is cited below as a statement about the protocol. It is not read back into a game he did not publish. Di Iorio announced a game. An announcement without a procedure cannot be coded. Lubin, Alisie, and Chetrit have no design credit in the sources searched. Silence in a catalog is a limit of the evidence.
+
+\section{Slasha: the player names a place}
+\label{sec:slasha}
+
+\game{Slasha} is played from the published JavaScript. The tutorial and the source agree on the player's part. A level opens paused. The player selects a unit and names a destination. Units whose type does not accept orders still fight. They do not take a destination \citep{slasha}. The contested act, the shot, is not an order the player gives.
+
+The program chooses the shot. For each candidate it computes damage and a priority. Damage is the unit's damage statistic, multiplied by a slope factor, a facing factor, and an inaccuracy factor. Higher ground raises the slope factor. The facing factor grows when the shot arrives away from the target's front, and the effect shrinks with distance. An inaccurate unit spreads damage across nearby squares in a pyramid: the source comment gives the weights as $121$, $12321$, and so on. The spread is a fixed set of fractions. The published source contains no call to \texttt{Math.random}. Priority prefers the shot that removes the most health, prefers a unit already marked, and treats a shot at a friendly unit as a large negative. The player who wanted a different target can mark a unit. The player cannot order the attack itself.
+
+The end of a level is also a procedure. While the game is running, a side with no units left has lost, unless a level event has already forced the other result. No enemies left, or a win event, wins. A lose event loses. The score screen records losses, their ratio, and time. Nothing in that ending asks a person which side deserved to win.
+
+Read as a formal system, \game{Slasha} has a clear rule of recognition: the published source. It has a clear rule of adjudication: the program, including the parts that choose a target the player did not name. It has no rule of change. The source can be edited by whoever holds a copy, and the published game does not say that players may amend it. The chance in the design is carried by geometry and by a fixed spread, and the published source does not draw a random number for the shot.
+
+The white paper's contracts are described as autonomous agents that execute a specific piece of code when a message arrives \citep{buterin2014whitepaper}. \game{Slasha} is a single-player program from before that paper, and the resemblance should be kept at the level of form. In both, a party states an input, and a procedure written earlier produces the result. In \game{Slasha} the input is a destination. In the white paper the input is a transaction. Neither text asks a referee to decide the contested step after the input is in.
+
+\section{Milton Keynes: the bid is sealed, and the count decides}
+\label{sec:keynes}
+
+Wood's own account is short. He writes that economics and game theory interested him from childhood, ``even to the point of co-publishing a strategy board game of my own design,'' and he later names the game: ``I'm behind the Milton Keynes board game'' \citep{woodbio}. The review by Richard van Vugt, dated 2012 and describing a game of 2011, is the source used here for the procedure \citep{vanvugt2012}. The rulebook was not in hand. Every rule in this section is a rule as the review reports it. A later reading of the rulebook could correct a detail, and the paper would have to be revised at that point.
+
+The board is a grid from A1 to J9, with an income track. Each player starts at 10 on the track and receives a bonus of 20, so play begins with 30. Rivers and two swamps sit on fixed squares. A character is chosen only to deal an opening hand of permits. Each player starts with three deeds.
+
+A round has a fixed order. Income is paid from the track. Deeds are turned up, one for each player, and the players bid blind. The review says that all bids go to the bank. The highest bidder buys a deed for 5, and the others buy in the order of their bids. The auction is held twice. Then comes trade, and the permit auction. A permit from a blind stack is placed between each pair of players. Each player makes two bids, one in each hand, held over the permit to the left and the permit to the right. The higher bid takes the permit and pays that sum to the player who bid and lost. The loser takes their own bid back. The contested assignment is decided by comparing two numbers that were committed before either player saw the other number. The payment is part of the same rule. Nobody is asked to decide whether the loser deserves compensation.
+
+Building is limited to two buildings in the round. A deed, or a chain of deeds, needs a permit. Income is then a count of blocks placed on the board. An internal wall, where two tiles of the same building touch, takes one block lying down. A side touching another player's building takes one block standing up. If the new building is at least two tiles larger than that neighbor, two blocks are placed, one on each tile. A side on a river takes an extra block. A side on a swamp takes none, apart from income earned from internal walls and from other buildings. Each income block raises income. Ten is added, and the sum is written on the track to be paid at the start of the next round. Passing a roundabout on the track pays 5 at once. If another player's permit removes blocks, income does not fall back through a roundabout already passed.
+
+The game ends when the stack of deeds is empty. The winner is the player with the largest number of income blocks on the board. The win condition is a count. The permits the review names change what may be built and where blocks are placed: extension, a sewage permit that allows building across a river, a trailer-park permit, a garbage-dump permit, and demolish, which removes one building tile. The review says the rules talk about bribery and betrayal, and that the play it saw was competitive and mostly separate. That remark is the reviewer's judgment of the play. The procedure itself moves money by the bid rules and moves income by the count.
+
+As a formal system, \game{Milton Keynes} recognizes its rules in a printed text, which this paper has only at second hand. It adjudicates by comparison and by counting. The sealed bid is the moment of commitment: once the hands are opened, the rule finishes the assignment. Chance, if the blind stack is shuffled, enters before the contested comparison. The review does not describe a die. The game states no rule by which players change the rules during play. The review does record the designer saying that a later edition should start at three players, because two players run out of income blocks. That is a designer revising a game between editions. It is not a rule of change inside a match.
+
+Wood's later formal system is the yellow paper. Its opening claim is that a state-change system can be specified ``through a rich and unambiguous language,'' and that an agreement so specified can be enforced by ``a disinterested algorithmic interpreter'' \citep{woodyellow2025}. The board game and the specification are different objects. One is counted by hand. The other is executed by clients. The shared demand is that the contested result be readable off the rule: the higher bid, the number of blocks, the next state after the transaction. The yellow paper also records that the protocol has versions, and that a later version is a different document. A board game that ends when the deed stack is empty does not have to say how its rules will be revised. A specification that clients must keep executing does.
+
+\section{ASTRA and Strata Zero: the world waits, and the die is in the rule}
+\label{sec:wilcke}
+
+Wilcke's personal site, updated in March 2026, says that he co-founded Ethereum and built the first Go implementation, and that ``games have always been my real passion'' and ``games were always the goal'' \citep{wilcke2026}. The two games read here are later than that sentence's subject. They show the kind of rule he was publishing in 2026. They do not show what he thought about rules in 2014.
+
+\subsection{ASTRA}
+
+The README of \game{ASTRA} states the rule of time in one sentence: the world is turn-based, and nothing moves until the player does \citep{astrareadme}. The architecture note in the same file says the same thing in the language of the program. The update step advances the simulation after the player acts. Between key presses, nothing moves. Death is permanent. Reaching Sagittarius~A* and falling in begins a new cycle, with a fresh galaxy, an intact ship, and the knowledge carried across. The galaxy is generated from a seed. Before the player appears, a simulation runs the rise and fall of precursor civilizations, and the README says the galaxy remembers what lived in it. A seed is a formal device: the same seed and the same procedure yield the same history. The README does not publish the generator's code in the prose, and this paper did not audit that code. The claim used here is the published claim that generation is deterministic from the seed.
+
+Combat is where chance enters, and the chance is bounded by a written test. The README and the mechanics document agree on the player's rolls \citep{astrareadme,astramechanics}. An attack hits if $1d20$ plus the attacker's modifier plus a weapon-skill bonus is at least the target's dodge value. A natural 20 hits. A natural 1 misses. The player's modifier is $(\mathrm{AGI}-10)/2$. A non-player's modifier is half its level. Training in the weapon's class adds 2. A hit then meets a shield, if the target has shield points, and otherwise a penetration roll. For the player, penetration is $1d10 + (\mathrm{STR}-10)/2$, compared with armor plus a type affinity. The mechanics document gives the non-player penetration as $1d10$ plus one third of level. A natural 10 penetrates. A natural 1 deals no damage. Each 4 points over the armor value rolls the weapon's damage dice again. Resistance is a percentage taken off after penetration. A critical hit, for the player only, has chance $\mathrm{clamp}((\mathrm{LUC}-8)\times 2 + 3,\ 0,\ 30)$ percent, skips the penetration roll, and rolls the damage dice twice.
+
+The die does not make the outcome a matter of judgment. Anyone who accepts the same rolls must accept the same result, because the thresholds, the modifiers, and the order of operations are written down. What the die does is leave the result open until the roll is read. \game{Slasha} closes the shot from the board alone. \game{ASTRA} closes the shot from the board and the roll. Both refuse a referee. They differ on whether the procedure may consult chance.
+
+The README also says that races, classes, and the skill tree are works in progress. A formal system that is still being edited has a rule of change in practice: the author revises the repository. The published game does not give that power to the player. Permadeath is a rule about the save, and the README states it. The hall of fame for fallen characters is a record. Neither is a procedure for amending combat.
+
+\subsection{Strata Zero}
+
+The web manual of \game{Strata Zero} describes a city in five strata: the undercity, the street, the skyways, the heights, and the Net \citep{stratazero}. A run begins with a prepared runner or a runner the player builds. On foot, the clock is real time. A minute of city time passes every three seconds, and a day is a little over an hour of play. The first night starts at ten. Opening the deck stops the clock. Time runs on the map.
+
+The switch into combat is a stated change of regime. When something sees the runner and means harm, the map goes to turns. The log says \texttt{ENGAGED}. A column lists everyone in the fight in the order they act. The Net is the systems behind locks, lifts, cameras, lamps, and screens. From inside it the runner can open doors, blind cameras, and put out street lights. Every terminal runs a command line called HELIX. Chrome goes in and comes out only in a ripperdoc's chair. Money comes from jobs, and jobs come from fixers.
+
+The manual's thirteenth section is headed ``Saving and dying.'' The text under that heading says that each runner is one run and one save, that the game keeps the save current, and that the player can save at will. It does not say what death does. The combat section says that the fight proceeds in turns and in an order. It does not give a hit formula, a damage formula, or a die. Those numbers may exist in the running game. They were not in the web manual read for this paper, and the manual in the running game was not opened. \game{Strata Zero} therefore supports a narrower claim than \game{ASTRA}. It publishes a rule of time, a rule for when the clock stops, and a rule for when play becomes a sequence of turns. It does not, in the text read here, publish the procedure that decides a blow.
+
+\section{Three formalisms}
+\label{sec:compare}
+
+Table~\ref{tab:compare} sets the four games on the distinctions of Section~\ref{sec:formal}. The cells are limited to what the cited texts support.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l L L L L@{}}
+\toprule
+ & \game{Slasha} & \game{Milton Keynes} & \game{ASTRA} & \game{Strata Zero} \\
+\midrule
+Recognized in & Published source & Review of the rules, 2012 & Repository, README, mechanics document & Web manual \\
+Player's contested input & A destination & A sealed bid & A move, then an attack & A move; the manual does not state the attack input \\
+Who finishes the contest & The program, from the board & Comparison of bids, then a count of blocks & Dice against written thresholds & Not stated in the manual \\
+Chance in the contest & None in the published shot & None described at the comparison & A d20 and a d10 & Not stated \\
+Control & Indirect & Indirect & Direct at the attack; the world waits & Direct movement; combat order is listed \\
+Rule of change for players & None stated & None stated & None stated & None stated \\
+\bottomrule
+\end{tabularx}
+\caption{The founders' readable games, coded only where the cited text supports the cell. \game{Milton Keynes} is coded from the review. \game{Strata Zero} is coded from the web manual.}
+\label{tab:compare}
+\end{table}
+
+Three observations follow, and each is limited to these texts.
+
+First, adjudication is closed in every game whose contested step was readable. In \game{Slasha} the program finishes the shot. In \game{Milton Keynes} the opened bids and the blocks on the board finish the round and the winner. In \game{ASTRA} the written thresholds finish the blow once the dice are read. \game{Strata Zero} shows the edge of the evidence: a manual can publish the frame of a fight and withhold the arithmetic.
+
+Second, the founders did not write one kind of game. Buterin's game and Wood's game keep the player one step away from the contested result. The player commits a destination or a bid, and the rule does the rest. Wilcke's \game{ASTRA} lets the player choose the attack and then consults a die. A paper that called all three ``deterministic'' would be false to \game{ASTRA}. A paper that called all three ``indirect'' would be false to the attack roll. What survives the differences is the refusal of a personal judgment at the moment the result is decided.
+
+Third, none of the four texts gives the players a rule of change. The author of \game{ASTRA} marks parts of the design as unfinished, and the designer of \game{Milton Keynes} told a reviewer that a later edition should change the player count. Those are revisions by the maker. They are the ordinary way a game is maintained. They are not a procedure inside the game by which players replace a rule.
+
+The absence of a rule of change is weak evidence about these three people. Most games lack one. The observation becomes useful only when it is set beside a system that could not stay a game.
+
+\section{From the games to the protocols}
+\label{sec:protocols}
+
+Ethereum's founding texts describe a formal system of the kind defined in Section~\ref{sec:formal}. The white paper says a contract should be seen as an autonomous agent, executing its code when it receives a message \citep{buterin2014whitepaper}. The yellow paper gives the transition function and says that users should be able to proceed ``with absolute confidence in the possible outcomes and how those outcomes might come about'' \citep{woodyellow2025}. A transaction is the move. The state transition is the procedure. The client is the reader of the rule of recognition. On that description, Ethereum is closer to \game{Slasha} than to a game with a referee: the input is submitted, and the procedure returns the next state.
+
+The games do not contain the event that tested that description. In July 2016 Buterin announced that block 1,920,000 ``contained the execution of an irregular state change which transferred $\sim$12 million ETH'' from two DAO contracts into a recovery contract \citep{buterin2016fork}. The word ``irregular'' is the point. A state change that the previous transition function did not produce had been executed, and the announcement treated the execution as completed. Hoskinson, who had left the project, wrote that he did not sign up for ``the paradigm of code is sometimes law'' \citep{hoskinson2016}. The games of Buterin and Wood, read on their own, do not predict that announcement. They do show the standard the announcement had to depart from: a result that follows from the rule already in force.
+
+Hart's vocabulary fits the difficulty without explaining the politics. The protocol had a precise rule of recognition and a precise rule of adjudication. It had no rule of change that the clients would execute. When a change was made, it was made by a coordinated departure from the previous rule, and the people who rejected the departure continued on the other chain. A board game avoids this problem by ending. A protocol avoids it only by writing the amendment into the system, or by reaching a state in which amendment is no longer required for the system to keep its promise.
+
+By 2026 the three founders with readable games, and one founder without one, had given public answers that differ.
+
+Buterin wrote in January 2026 that ``Ethereum itself must pass the walkaway test,'' and that the protocol must reach a place where ``we can ossify if we want to'' \citep{buterin2026walkaway}. The sentence keeps change possible and makes continued dependence on change unnecessary. It is an answer about a protocol. \game{Slasha} does not state it. The game does show, in a much smaller form, a procedure meant to finish without its author standing over the board.
+
+Wood founded Polkadot after leaving Ethereum. The developer documentation states that a chain built with the Polkadot SDK can change its runtime without a hard fork: the runtime is stored on chain, and stakeholders approve an upgrade through on-chain governance, which enacts it once the referendum passes \citep{polkadot2026upgrades}. That is a rule of change written into the formal system. \game{Milton Keynes} does not contain it. The board game and the later chain share a demand for a readable result. They do not share a theory of amendment. The later system is the one that had to acquire such a theory.
+
+Wilcke's public statement of 2026 is about vocation. He places Ethereum as the earlier chapter and games as the work he returned to \citep{wilcke2026}. \game{ASTRA} is a formal system in the roguelike tradition: a waiting world, a seed, permadeath, and dice with printed thresholds. It is evidence of how he writes a game now. It is weak evidence about how he wrote the Go client, and this paper does not treat it as such.
+
+Hoskinson's company later published a constitution for Cardano and a procedure for amending it \citep{cardano2025constitution}. He has no readable game in this corpus. His 2016 objection belongs to the protocol debate. It cannot be checked against a game of his design, because no such game was available to read.
+
+The comparison, stated carefully, is this. The games show three founders willing to publish a procedure that decides a contest. The protocols show that a procedure of that kind, once it holds value, meets a question the games never had to answer: who may replace the procedure, and by what rule. The founders' later answers to that question are not uniform. One asks the protocol to become able to stop changing. One writes amendment into the chain. One returns to games, where a match can end and the question can be postponed.
+
+\section{Limits}
+\label{sec:limits}
+
+\head{The rulebook.} \game{Milton Keynes} is read from a review. The review is detailed, and it reports numbers, order of play, and the win condition. It is still a review. A rule it omitted, or a rule it simplified, would change a cell in Table~\ref{tab:compare}.
+
+\head{The manual.} \game{Strata Zero} is read from the web manual. Combat arithmetic that lives only in the running game is outside the evidence. The paper does not guess it.
+
+\head{The source.} \game{Slasha} is read from the published JavaScript, including the absence of \texttt{Math.random} in that source. A build that differed from that file would be a different game. \game{ASTRA} is read from the README and the mechanics document of December 2026. The README says parts of the design are unfinished, so a later revision can change a number. The paper cites the documents as they stood when read.
+
+\head{Dates.} \game{Slasha} and \game{Milton Keynes} precede Ethereum. They can be read as earlier exercises. They cannot be read as designs caused by Ethereum, and Ethereum cannot be read as caused by them. \game{ASTRA} and \game{Strata Zero} follow Ethereum by years. Influence, if any, is at least as likely to run from the protocol to the later game as the other way. The paper uses the later games as evidence of Wilcke's published approach to rules in 2026.
+
+\head{The five founders without a game.} No inference is drawn from a missing credit. A person can hold a precise view of rules and never publish a game.
+
+\head{One reader.} The procedures were read and coded by one reader. A second reader, coding the same texts, might mark control or chance differently at the margin. The cells that carry the argument are the ones a reader can check against the cited sentence: the destination order, the sealed bid, the dice thresholds, and the silence about amendment.
+
+\head{Position of the author.} The author took part in the early Ethereum community. This paper studies the co-founders' games and does not use the author's own games as a contrast. It draws no conclusion about Joseph Lubin beyond the absence of a game credit in the sources searched.
+
+\section{Conclusion}
+
+Three Ethereum founders published games in which a contested result is decided by a procedure written before the contest. Buterin's procedure takes a destination and computes the shot from the board. Wood's procedure takes a sealed bid and counts the blocks. Wilcke's \game{ASTRA} waits for the player and then applies a die to a written threshold. The formal systems differ. The demand that the result be decidable from the rule is shared, and it is the same demand their protocol texts make of a state transition.
+
+The games do not show a shared theory of how rules change. None of them gives that power to the players. In a game, the omission is ordinary. In Ethereum, the omission became visible in 2016, when a change was made and described as irregular. The founders' later public positions divide on the remedy. The games explain the standard those positions are answers to. They do not explain the division.
+
+Further work has two clear tasks. The rulebook of \game{Milton Keynes} should be read against the review. The combat procedure of \game{Strata Zero} should be read from the game itself. Until those texts are in hand, the comparison in this paper stops where the published procedures stop.
+
+\section*{Statements}
+
+\head{Sources.} The procedures summarized here are also collected in \texttt{games/rules.md} in the repository named on the first page. Quotations were checked against the pages cited on 21 December 2026. The yellow paper cited is the Shanghai version of 4 February 2025. The \game{ASTRA} mechanics document and README were read on 21 December 2026.
+
+\head{Use of AI.} The sources were read and this text was drafted by an AI coding agent working in the author's repository at his direction in December 2026. The author set the question. The paper is a draft for the author to check before any submission.
+
+{\small\setlength{\bibsep}{2.5pt}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}}
+
+\end{document}

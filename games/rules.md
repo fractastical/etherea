@@ -123,13 +123,13 @@ Two players stake an agreed amount of ether. They begin with the same number of 
 
 ## ASTRA
 
-Source: the README on `master` of [obscuren/astra](https://github.com/obscuren/astra), read 15 December 2026. The README points at `docs/design/mechanics.md` for regeneration, action costs, and the rest of the numbers. That file was not read. Races and classes are marked work in progress in the README, so they are not copied here.
+Source: the README on `master` of [obscuren/astra](https://github.com/obscuren/astra), and `docs/design/mechanics.md` in the same repository, read 21 December 2026. Races and classes are marked work in progress in the README, so they are not copied here. The mechanics document gives the non-player penetration roll as `1d10 + level / 3`. The README states the player's rolls and does not state that non-player formula.
 
 The world waits. Nothing moves until you do. Death is permanent. The journey ends by reaching Sagittarius A* and falling in. That starts another galaxy, with the ship intact, carrying what you learned. Systems are reached by hyperspace jumps through black holes. How far a jump can go depends on the hyperspace engine and the navigation computer.
 
 Combat is two rolls. An attack hits if `1d20 + modifier + weapon skill` is at least the target's dodge value. A natural 20 hits. A natural 1 misses. The player's modifier is `(AGI − 10) / 2`. A non-player's modifier is `level / 2`. Training in the weapon's class adds 2.
 
-A hit then rolls penetration: `1d10 + (STR − 10) / 2` against the target's armor value plus a type affinity. A natural 10 penetrates. A natural 1 deals no damage. Every 4 points over the armor value rolls the weapon's damage dice another time. Shields soak before armor. The player's critical chance is `clamp((LUC − 8) × 2 + 3, 0, 30)` percent. A critical skips penetration and rolls the damage dice twice. Damage types are kinetic, plasma, electrical, cryo, and acid. A resistance is a percentage taken off after penetration.
+A hit then rolls penetration: `1d10 + (STR − 10) / 2` for the player, or `1d10 + level / 3` for a non-player, against the target's armor value plus a type affinity. A natural 10 penetrates. A natural 1 deals no damage. Every 4 points over the armor value rolls the weapon's damage dice another time. If the target has shield points, the mechanics document says the shield absorbs the blow before armor, and damage left over when the shield reaches zero is discarded. The player's critical chance is `clamp((LUC − 8) × 2 + 3, 0, 30)` percent. A critical skips penetration and rolls the damage dice twice. Damage types are kinetic, plasma, electrical, cryo, and acid. A resistance is a percentage taken off after penetration.
 
 ## Raindrop
 
