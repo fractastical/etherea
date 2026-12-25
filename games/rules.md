@@ -147,17 +147,23 @@ The world is a set of unique hexagonal tiles, water and land. A tile can be owne
 
 ## Strata Zero
 
-Source: the web manual at [stratazero.io/manual](https://stratazero.io/manual/) and the city section of [stratazero.io](https://stratazero.io/). The manual in the running game was not opened. The web manual is thirteen short sections. What follows is those sections, not a combat table.
+Source: the manual in `manual/` of [obscuren/strata-zero](https://github.com/obscuren/strata-zero), commit `3c1eda3` of 24 November 2026, and the combat code in `crates/game/src/run.rs` and `crates/strata-zero/src/combat.rs` at that commit. The page at [stratazero.io/manual](https://stratazero.io/manual/), read 25 December 2026, still shows the thirteen short section openings. The repository manual is the longer text, and it is the one summarized here.
 
 One city, grown from a seed, five strata: undercity, street, skyways, heights, and the Net over them. A building at street level is the same building at Heights. You are a runner with a flat and a rig. A new run is either a prepared runner or one you build.
 
 On foot the clock is real time. A minute of city time passes every three seconds. A day is a little over an hour of play. The first night starts at ten. Opening the deck, which holds the runner, the gear, and the jobs, stops the clock. Time runs on the map.
 
-When something sees you and means harm, the map switches to turns. The log says `ENGAGED`. A column lists everyone in the fight in the order they act.
+When something sees you and means harm, the map switches to turns. The log says `ENGAGED`. A column lists everyone in the fight in the order they act. On foot, who acts first depends on REFLEX. On the Net it depends on NET. A tie goes to the player.
+
+A turn has a move half and an act half. The manual gives four moves, more with the right chrome, and two action points. Firing, a program, most abilities, a throw, or an item costs one or two action points.
+
+Your chance to hit starts at 50 percent, gains 4 percent for every point of REFLEX, and gains 10 percent if you have the weapon's skill. The code then subtracts 5 for every tile past half the weapon's range, and keeps the result between 5 and 95. Each round rolls from 1 to 100. The round lands when the roll is at most the chance. The roll is `hash64(tick, shot count) modulo 100, plus 1`. An ambush from the cloak skips the roll: every round lands, for double damage.
+
+Armour gives a hit a chance to turn aside: 10 percent for each point, and never more than 60. A turned round does no damage. Resistance then cuts the harm by its percentage. At 0 HP the runner flatlines. With perma death on, the run is over. With perma death off, the last save can be loaded. Perma death is chosen when the runner is made.
 
 The Net is the systems behind locks, lifts, cameras, lamps, and screens. From inside it you can open doors, blind cameras, and kill street lights. Every terminal runs a command line called HELIX. The rig at home runs it too, and mail arrives there.
 
-Chrome is machinery installed in the body. It goes in and comes out only in a ripperdoc's chair. Money comes from jobs, and jobs come from fixers. Each runner is one run and one save. The game keeps that save current, and you can save when you like.
+Chrome is machinery installed in the body. It goes in and comes out only in a ripperdoc's chair. Money comes from jobs, and jobs come from fixers. Each runner is one run and one save. The game keeps that save current, and you can save when you like. The short web page still ends the saving section without saying what death does. The repository manual says.
 
 ## SharkTime
 
