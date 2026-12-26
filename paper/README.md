@@ -2,7 +2,7 @@
 
 The paper built from this repository's catalog of games by early Ethereum people: [paper.pdf](paper.pdf).
 
-A second paper, limited to the eight co-founders, reads the games of Buterin, Wood, and Wilcke as formal systems: [founders.pdf](founders.pdf). Games found in a later search of other early contributors are listed in the [catalog](../early_ethereum_people_games.md). The file itself is at [https://raw.githubusercontent.com/fractastical/etherea/master/paper/founders.pdf](https://raw.githubusercontent.com/fractastical/etherea/master/paper/founders.pdf). Build it with `make founders`.
+A second paper, limited to the eight co-founders, reads the games of Buterin, Wood, and Wilcke as formal systems, and separates Buterin's stated reasons for Ethereum from the later summary that treats a game nerf as that reason: [founders.pdf](founders.pdf). Games found in a later search of other early contributors are listed in the [catalog](../early_ethereum_people_games.md). The file itself is at [https://raw.githubusercontent.com/fractastical/etherea/master/paper/founders.pdf](https://raw.githubusercontent.com/fractastical/etherea/master/paper/founders.pdf). Build it with `make founders`.
 
 It compares 17 rule sets, relates them to the social philosophies they resemble, says what can and cannot be inferred about the people who wrote them, and records where each person stood in December 2026.
 
